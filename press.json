@@ -1,280 +1,357 @@
 {
-  "last_updated": "2026-11-28T12:38:20.937Z",
+  "last_updated": "2026-11-30T06:57:17.469Z",
   "press": [
     {
       "id": "1",
       "title": "Les Échos",
-      "date": "28/11/2026",
-      "image": "revuedepresse/revue_2026-11-28_1.webp",
+      "date": "30/11/2026",
+      "image": "revuedepresse/revue_2026-11-30_1.webp",
       "link": "#",
-      "headline": "ALTERNATIVE AVEG MACKY, IDY… A DIRECTION GÉNÉRALE AT ® Æ =",
+      "headline": "Bassirou Diomaye MEUSRUL ACNANLE TENTLEPAYS EN HALEINE ses dégratet aovoll au resuoct du roi",
       "verb": "ALERTE"
     },
     {
       "id": "2",
       "title": "L'As",
-      "date": "28/11/2026",
-      "image": "revuedepresse/revue_2026-11-28_2.webp",
+      "date": "30/11/2026",
+      "image": "revuedepresse/revue_2026-11-30_2.webp",
       "link": "#",
-      "headline": "PAR EL HADJ NDARY GUEYE SOUVERAINETÉ COMMUNAUTAIRE FACE AUX ENJEUX",
-      "verb": "ALERTE"
+      "headline": "ADA FASS DÉMYSTIFIE",
+      "verb": "DÉMYSTIFIE"
     },
     {
       "id": "3",
       "title": "Quotidien",
-      "date": "28/11/2026",
-      "image": "revuedepresse/revue_2026-11-28_3.webp",
+      "date": "30/11/2026",
+      "image": "revuedepresse/revue_2026-11-30_3.webp",
       "link": "#",
-      "headline": "Barthélemy Dias révèle des discussions avec Macky Sall et Idrissa Seck en vue Tin",
-      "verb": "RÉVÈLE"
+      "headline": "DISSOLUTION - LÉGISLATIVES - LOCALES PROLONGATION DE LA N N TRANSITION JUSQU'EN 2028",
+      "verb": "ALERTE"
     },
     {
       "id": "4",
-      "title": "Walf Quotidien",
-      "date": "28/11/2026",
-      "image": "revuedepresse/revue_2026-11-28_4.webp",
+      "title": "Quotidien",
+      "date": "30/11/2026",
+      "image": "revuedepresse/revue_2026-11-30_4.webp",
       "link": "#",
-      "headline": "CREATION D’UN PUISSANT BLOC DE L’OPPOSITION",
+      "headline": "GRANDE INTERVIEW DU AINOUEUR DE",
       "verb": "ALERTE"
     },
     {
       "id": "5",
-      "title": "Les Échos",
-      "date": "28/11/2026",
-      "image": "revuedepresse/revue_2026-11-28_5.webp",
+      "title": "Quotidien",
+      "date": "30/11/2026",
+      "image": "revuedepresse/revue_2026-11-30_5.webp",
       "link": "#",
-      "headline": "RENOUVELLEMENT DES CARTES D'IDENTITÉ MATCH AMICAL SÉNÉGAL — CÔTE D'IVOIRE FÉMININ DETTE, INONDATIONS, BANCO SANTANDER, FON…",
+      "headline": "A partir du 2 décembre, je jugerai l’opportunité de dissoudre",
       "verb": "ALERTE"
     },
     {
       "id": "6",
-      "title": "L'As",
-      "date": "28/11/2026",
-      "image": "revuedepresse/revue_2026-11-28_6.webp",
+      "title": "Quotidien",
+      "date": "30/11/2026",
+      "image": "revuedepresse/revue_2026-11-30_6.webp",
       "link": "#",
-      "headline": "CARTES NATIONALES D'IDENTITÉ BIOMÉJRIQUES ARRIVANT À EXPIRATION — 2 = - /) SARRSORT",
+      "headline": "a à TE, Soc Norte deRcouement À AYFIMISE RS, CONCLUSIONS",
       "verb": "ALERTE"
     },
     {
       "id": "7",
-      "title": "EnQuête",
-      "date": "28/11/2026",
-      "image": "revuedepresse/revue_2026-11-28_7.webp",
+      "title": "Quotidien",
+      "date": "30/11/2026",
+      "image": "revuedepresse/revue_2026-11-30_7.webp",
       "link": "#",
-      "headline": "‘Création de quatre commissions Balla Gaye 2-AdaFass Décès de Adama Salif Lamine",
+      "headline": "DRAME À OULAMPANE COORDONNATEUR DU POLE SAGAR COLY MEÏSSA DIAKHATÉ,",
       "verb": "ALERTE"
     },
     {
       "id": "8",
-      "title": "EnQuête",
-      "date": "28/11/2026",
-      "image": "revuedepresse/revue_2026-11-28_8.webp",
+      "title": "L'As",
+      "date": "30/11/2026",
+      "image": "revuedepresse/revue_2026-11-30_8.webp",
       "link": "#",
-      "headline": "une éventuelle dissolution de l'Assemblée pages € Bougane Guèye Dany et autres Page",
-      "verb": "ALERTE"
+      "headline": "sonnent la charge contre pastef COLLECTE NAVEN ; 8",
+      "verb": "CHARGE"
     },
     {
       "id": "9",
-      "title": "Quotidien",
-      "date": "28/11/2026",
-      "image": "revuedepresse/revue_2026-11-28_9.webp",
+      "title": "L'As",
+      "date": "30/11/2026",
+      "image": "revuedepresse/revue_2026-11-30_9.webp",
       "link": "#",
-      "headline": "semblement à l’étranger de Küiray. Plusieurs hôtels affichent déjà complet, tandis",
+      "headline": "INFRASTRUCTURES ET INNOVATION SÉNÉGAL ORIENTAL",
       "verb": "ALERTE"
     },
     {
       "id": "10",
       "title": "Quotidien",
-      "date": "28/11/2026",
-      "image": "revuedepresse/revue_2026-11-28_10.webp",
+      "date": "30/11/2026",
+      "image": "revuedepresse/revue_2026-11-30_10.webp",
       "link": "#",
-      "headline": "CAN BEACH SOCCER 2026",
-      "verb": "ALERTE"
+      "headline": "via les Codes marchand Charge des opérateurs Impôts et des Domaines",
+      "verb": "CHARGE"
     },
     {
       "id": "11",
-      "title": "EnQuête",
-      "date": "28/11/2026",
-      "image": "revuedepresse/revue_2026-11-28_11.webp",
+      "title": "Les Échos",
+      "date": "30/11/2026",
+      "image": "revuedepresse/revue_2026-11-30_11.webp",
       "link": "#",
-      "headline": "ANNONCE DE LA DIRECTION DE L'AUTOMATISATION DES FICHIERS (DAF) LUTTE CONTRE LA CRIMINALITE PHARMACEUTIQUE RECOMPOSITION PO…",
+      "headline": "MORT DE MOUHAMED DRAMÉ EN ALLEMAGNE BONNE NOUVELLE POUR L'IPRES BRILLANTE VICTOIRE DE LA JEUNESSE , (AE EEE",
       "verb": "ALERTE"
     },
     {
       "id": "12",
-      "title": "Grand Panel",
-      "date": "28/11/2026",
-      "image": "revuedepresse/revue_2026-11-28_12.webp",
+      "title": "L'As",
+      "date": "30/11/2026",
+      "image": "revuedepresse/revue_2026-11-30_12.webp",
       "link": "#",
-      "headline": "LARGE DE DJIFERE 2 #55",
-      "verb": "ALERTE"
+      "headline": "MACKY DÉNONCE L'ECHEG Du ADR FASS TERRASSE",
+      "verb": "DÉNONCE"
     },
     {
       "id": "13",
-      "title": "L'As",
-      "date": "28/11/2026",
-      "image": "revuedepresse/revue_2026-11-28_13.webp",
+      "title": "Quotidien",
+      "date": "30/11/2026",
+      "image": "revuedepresse/revue_2026-11-30_13.webp",
       "link": "#",
-      "headline": "USURPATION DE FONCTION Ÿ FONCTIONNEMENT DE L'ASSEMBLÉE NATIONALE ILSEFAITPASSER 97 NN SONKO PREND",
-      "verb": "ALERTE"
+      "headline": "Macky Sail dénonce des veto",
+      "verb": "DÉNONCE"
     },
     {
       "id": "14",
       "title": "Quotidien",
-      "date": "28/11/2026",
-      "image": "revuedepresse/revue_2026-11-28_14.webp",
+      "date": "30/11/2026",
+      "image": "revuedepresse/revue_2026-11-30_14.webp",
       "link": "#",
-      "headline": "LE CAP DES 16ES DE FINALE DIPLOMATIE RÉGIONALE ET",
+      "headline": "GRANDE INTERVIEW DU PRESIDENT DE LA REPUBLIQUE PEANDIOMAYE POURLE MIMI TOURE AU RASSEMBLEMENT",
       "verb": "ALERTE"
     },
     {
       "id": "15",
-      "title": "Quotidien",
-      "date": "28/11/2026",
-      "image": "revuedepresse/revue_2026-11-28_15.webp",
+      "title": "L'As",
+      "date": "30/11/2026",
+      "image": "revuedepresse/revue_2026-11-30_15.webp",
       "link": "#",
-      "headline": "MANŒUVRE NATIONALE BOUNDOU 2026 FTP BARTH VEUT FEDERER L'OPPOSITION AL)",
-      "verb": "ALERTE"
-    },
-    {
-      "id": "16",
-      "title": "Le Mandat",
-      "date": "28/11/2026",
-      "image": "revuedepresse/revue_2026-11-28_16.webp",
-      "link": "#",
-      "headline": "La plateforme citoyenne réclame l'audit de ces fonds x - € =)",
+      "headline": "Mauritanie, les ports de désenclavement, dont celui de Le POS réclame la dissolution",
       "verb": "RÉCLAME"
     },
     {
-      "id": "17",
-      "title": "EnQuête",
-      "date": "28/11/2026",
-      "image": "revuedepresse/revue_2026-11-28_17.webp",
+      "id": "16",
+      "title": "L'As",
+      "date": "30/11/2026",
+      "image": "revuedepresse/revue_2026-11-30_16.webp",
       "link": "#",
-      "headline": "== == 5) } L'Intersyndicale dénonce les marchés publics",
-      "verb": "DÉNONCE"
+      "headline": "REFORMES ET DIALOGUE POLITIQUE AVANT LES LÉGISLATIVES",
+      "verb": "ALERTE"
+    },
+    {
+      "id": "17",
+      "title": "L'As",
+      "date": "30/11/2026",
+      "image": "revuedepresse/revue_2026-11-30_17.webp",
+      "link": "#",
+      "headline": "À / qui bloque le pays, mais une majorité qui",
+      "verb": "BLOQUE"
     },
     {
       "id": "18",
       "title": "Quotidien",
-      "date": "28/11/2026",
-      "image": "revuedepresse/revue_2026-11-28_18.webp",
+      "date": "30/11/2026",
+      "image": "revuedepresse/revue_2026-11-30_18.webp",
       "link": "#",
-      "headline": "FEUE ADJIA FAMBAYE FALL DIOP : LA RÉPUBLIQUE DOIT UN HOMMAGE",
+      "headline": "national du PUMA, fait de l'école un pilier",
       "verb": "ALERTE"
     },
     {
       "id": "19",
-      "title": "Quotidien",
-      "date": "28/11/2026",
-      "image": "revuedepresse/revue_2026-11-28_19.webp",
+      "title": "EnQuête",
+      "date": "30/11/2026",
+      "image": "revuedepresse/revue_2026-11-30_19.webp",
       "link": "#",
-      "headline": "AGENDA NATIONAL DE TRANSFORMATION =-AEESES GRANDE MOSQUÉE DE KÉDOUGOU",
+      "headline": "DÉCÈS DU MAIRE D'OULAMPANE APRÈS L'ACTE SAUVAGE DE SA PREMIÈRE FEMME 6",
       "verb": "ALERTE"
     },
     {
       "id": "20",
-      "title": "EnQuête",
-      "date": "28/11/2026",
-      "image": "revuedepresse/revue_2026-11-28_20.webp",
+      "title": "Quotidien",
+      "date": "30/11/2026",
+      "image": "revuedepresse/revue_2026-11-30_20.webp",
       "link": "#",
-      "headline": "COMMISSIONS D'ENQUÊTE BARTHELEMY TEND LA MAIN",
+      "headline": "APPEL ÀMETTREENPLACEUN = ALITION UNIQUE DE L'OPPOSITION",
       "verb": "ALERTE"
     },
     {
       "id": "21",
-      "title": "Rewmi Quotidien",
-      "date": "28/11/2026",
-      "image": "revuedepresse/revue_2026-11-28_21.webp",
+      "title": "Grand Panel",
+      "date": "30/11/2026",
+      "image": "revuedepresse/revue_2026-11-30_21.webp",
       "link": "#",
-      "headline": "LARECONQUÊTE 44 -",
+      "headline": "DISSOLUTION DE L’ASSEMBLÉE DROITS DES FEMMES ET NATIONALE DU SENEGAL DES ENFANTS",
       "verb": "ALERTE"
     },
     {
       "id": "22",
-      "title": "Quotidien",
-      "date": "28/11/2026",
-      "image": "revuedepresse/revue_2026-11-28_22.webp",
+      "title": "L'As",
+      "date": "30/11/2026",
+      "image": "revuedepresse/revue_2026-11-30_22.webp",
       "link": "#",
-      "headline": "LANCEMENT DE SES PLATEFORMES NUMÉRIQUES P.4 EN DEMONSTRATION",
+      "headline": "5 MILLIARDS POUR TAMBACOUNDA (3) ET KÉDOUDOÙ (2) = LEDGDELASENELECH, VE",
       "verb": "ALERTE"
     },
     {
       "id": "23",
-      "title": "EnQuête",
-      "date": "28/11/2026",
-      "image": "revuedepresse/revue_2026-11-28_23.webp",
+      "title": "L'As",
+      "date": "30/11/2026",
+      "image": "revuedepresse/revue_2026-11-30_23.webp",
       "link": "#",
-      "headline": "ss C4 la bbilité d'un député n'est pas de sabote de ri",
-      "verb": "SABOTE"
-    },
-    {
-      "id": "24",
-      "title": "EnQuête",
-      "date": "28/11/2026",
-      "image": "revuedepresse/revue_2026-11-28_24.webp",
-      "link": "#",
-      "headline": "GOUVERNANCE FONCIÈRE- RÉORGANISATION ADMI- @2SSENETEN ETETT NISTRATIVE....MALGRE LA FRONDE DES AGENTS \\",
+      "headline": "LANCE L’APPEL DU 28 NOVEMBRE",
       "verb": "ALERTE"
     },
     {
-      "id": "25",
-      "title": "Le Soleil",
-      "date": "28/11/2026",
-      "image": "revuedepresse/revue_2026-11-28_25.webp",
+      "id": "24",
+      "title": "Quotidien",
+      "date": "30/11/2026",
+      "image": "revuedepresse/revue_2026-11-30_24.webp",
       "link": "#",
-      "headline": "annoncé un pôle mère-enfant F-20457 > \\ lea) NM ç f Ex",
+      "headline": "ÿ ; Î dé pi! Vi Diomaye Faye rejette ï",
+      "verb": "REJETTE"
+    },
+    {
+      "id": "25",
+      "title": "L'As",
+      "date": "30/11/2026",
+      "image": "revuedepresse/revue_2026-11-30_25.webp",
+      "link": "#",
+      "headline": "UTTE AVEC FRAPPE SONKO, PASTEF, DISSOLUTION, BUDGET...",
       "verb": "ALERTE"
     },
     {
       "id": "26",
       "title": "Quotidien",
-      "date": "28/11/2026",
-      "image": "revuedepresse/revue_2026-11-28_26.webp",
+      "date": "30/11/2026",
+      "image": "revuedepresse/revue_2026-11-30_26.webp",
       "link": "#"
     },
     {
       "id": "27",
       "title": "Quotidien",
-      "date": "28/11/2026",
-      "image": "revuedepresse/revue_2026-11-28_27.webp",
+      "date": "30/11/2026",
+      "image": "revuedepresse/revue_2026-11-30_27.webp",
       "link": "#"
     },
     {
       "id": "28",
       "title": "Quotidien",
-      "date": "28/11/2026",
-      "image": "revuedepresse/revue_2026-11-28_28.webp",
+      "date": "30/11/2026",
+      "image": "revuedepresse/revue_2026-11-30_28.webp",
       "link": "#"
     },
     {
       "id": "29",
       "title": "Quotidien",
-      "date": "28/11/2026",
-      "image": "revuedepresse/revue_2026-11-28_29.webp",
+      "date": "30/11/2026",
+      "image": "revuedepresse/revue_2026-11-30_29.webp",
       "link": "#"
     },
     {
       "id": "30",
       "title": "Quotidien",
-      "date": "28/11/2026",
-      "image": "revuedepresse/revue_2026-11-28_30.webp",
+      "date": "30/11/2026",
+      "image": "revuedepresse/revue_2026-11-30_30.webp",
       "link": "#"
     },
     {
       "id": "31",
       "title": "Quotidien",
-      "date": "28/11/2026",
-      "image": "revuedepresse/revue_2026-11-28_31.webp",
+      "date": "30/11/2026",
+      "image": "revuedepresse/revue_2026-11-30_31.webp",
       "link": "#"
     },
     {
       "id": "32",
       "title": "Quotidien",
-      "date": "28/11/2026",
-      "image": "revuedepresse/revue_2026-11-28_32.webp",
+      "date": "30/11/2026",
+      "image": "revuedepresse/revue_2026-11-30_32.webp",
+      "link": "#"
+    },
+    {
+      "id": "33",
+      "title": "Quotidien",
+      "date": "30/11/2026",
+      "image": "revuedepresse/revue_2026-11-30_33.webp",
+      "link": "#"
+    },
+    {
+      "id": "34",
+      "title": "Quotidien",
+      "date": "30/11/2026",
+      "image": "revuedepresse/revue_2026-11-30_34.webp",
+      "link": "#"
+    },
+    {
+      "id": "35",
+      "title": "Quotidien",
+      "date": "30/11/2026",
+      "image": "revuedepresse/revue_2026-11-30_35.webp",
+      "link": "#"
+    },
+    {
+      "id": "36",
+      "title": "Quotidien",
+      "date": "30/11/2026",
+      "image": "revuedepresse/revue_2026-11-30_36.webp",
+      "link": "#"
+    },
+    {
+      "id": "37",
+      "title": "Quotidien",
+      "date": "30/11/2026",
+      "image": "revuedepresse/revue_2026-11-30_37.webp",
+      "link": "#"
+    },
+    {
+      "id": "38",
+      "title": "Quotidien",
+      "date": "30/11/2026",
+      "image": "revuedepresse/revue_2026-11-30_38.webp",
+      "link": "#"
+    },
+    {
+      "id": "39",
+      "title": "Quotidien",
+      "date": "30/11/2026",
+      "image": "revuedepresse/revue_2026-11-30_39.webp",
+      "link": "#"
+    },
+    {
+      "id": "40",
+      "title": "Quotidien",
+      "date": "30/11/2026",
+      "image": "revuedepresse/revue_2026-11-30_40.webp",
+      "link": "#"
+    },
+    {
+      "id": "41",
+      "title": "Quotidien",
+      "date": "30/11/2026",
+      "image": "revuedepresse/revue_2026-11-30_41.webp",
+      "link": "#"
+    },
+    {
+      "id": "42",
+      "title": "Quotidien",
+      "date": "30/11/2026",
+      "image": "revuedepresse/revue_2026-11-30_42.webp",
+      "link": "#"
+    },
+    {
+      "id": "43",
+      "title": "Quotidien",
+      "date": "30/11/2026",
+      "image": "revuedepresse/revue_2026-11-30_43.webp",
       "link": "#"
     }
   ],
-  "last_ocr_update": "2026-11-28T12:39:40.421Z"
+  "last_ocr_update": "2026-11-30T06:57:44.743Z"
 }
