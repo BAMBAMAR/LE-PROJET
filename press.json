@@ -1,364 +1,371 @@
 {
-  "last_updated": "2026-12-01T08:01:46.735Z",
+  "last_updated": "2026-12-02T07:40:09.838Z",
   "press": [
     {
       "id": "1",
-      "title": "Les Échos",
-      "date": "01/12/2026",
-      "image": "revuedepresse/revue_2026-12-01_1.webp",
+      "title": "Libération",
+      "date": "02/12/2026",
+      "image": "revuedepresse/revue_2026-12-02_1.webp",
       "link": "#",
-      "headline": "BALLAGAYE2A Le Sénégal affronte 122 ects RUREECE EE",
-      "verb": "AFFRONTE"
+      "headline": "EAN = == PARALYSE LA ROUTE NATIONALE 25=- ET TE Ses =",
+      "verb": "PARALYSE"
     },
     {
       "id": "2",
-      "title": "L'As",
-      "date": "01/12/2026",
-      "image": "revuedepresse/revue_2026-12-01_2.webp",
+      "title": "Walf Quotidien",
+      "date": "02/12/2026",
+      "image": "revuedepresse/revue_2026-12-02_2.webp",
       "link": "#",
-      "headline": "Après Idrissa Seck, Samba Sy, Barthélémy Dias et Amadou Ba prennent la parole. e ai",
+      "headline": "PLUS DE 200 MORTS A BARGNY DANS LA MIGRATION IRREGULIERE 2",
       "verb": "ALERTE"
     },
     {
       "id": "3",
-      "title": "EnQuête",
-      "date": "01/12/2026",
-      "image": "revuedepresse/revue_2026-12-01_3.webp",
+      "title": "Quotidien",
+      "date": "02/12/2026",
+      "image": "revuedepresse/revue_2026-12-02_3.webp",
       "link": "#",
-      "headline": "RACHAT DES ACTIFS D'ORYX ENERGIE SA AU SÉNÉGAL À DIFFÉREND JUDICIAIRE AVEC DP WORLD [ @ APPARTEMENT D LA TE DIUT MATE",
+      "headline": "CAN BEACH SOCCER 2026 LE SÉNÉGAL VALIDE",
       "verb": "ALERTE"
     },
     {
       "id": "4",
-      "title": "Grand Panel",
-      "date": "01/12/2026",
-      "image": "revuedepresse/revue_2026-12-01_4.webp",
+      "title": "EnQuête",
+      "date": "02/12/2026",
+      "image": "revuedepresse/revue_2026-12-02_4.webp",
       "link": "#",
-      "headline": "INFRASTRUCTURES SANITAIRES A CÉRÉMONIE D’OUVERTURE DU FICA 2026",
+      "headline": "5 CONSEIL SUPÉRIEUR DE LA MAGISTRATURE",
       "verb": "ALERTE"
     },
     {
       "id": "5",
-      "title": "Quotidien",
-      "date": "01/12/2026",
-      "image": "revuedepresse/revue_2026-12-01_5.webp",
+      "title": "Les Échos",
+      "date": "02/12/2026",
+      "image": "revuedepresse/revue_2026-12-02_5.webp",
       "link": "#",
-      "headline": "et Domaines, elle est inopportune : départ, les comptes rabatteurs",
+      "headline": "PROCÈS EN APPELLE DE L'AFFAIRE BATIPLUS",
       "verb": "ALERTE"
     },
     {
       "id": "6",
-      "title": "Walf Quotidien",
-      "date": "01/12/2026",
-      "image": "revuedepresse/revue_2026-12-01_6.webp",
+      "title": "Quotidien",
+      "date": "02/12/2026",
+      "image": "revuedepresse/revue_2026-12-02_6.webp",
       "link": "#",
-      "headline": "PRESIDENTIELLE 2024, MACKY SALL, SITUATION ECONOMIQUE, FISCALITE.… BABA MAAL, ARTISTE-MUSICIEN, LEADER DU DAANDE LENOL",
+      "headline": "FOUILLES Commémoration du Mondial U 17 Après leur victoire Non-tenue de réunion du Csm en 202",
       "verb": "ALERTE"
     },
     {
       "id": "7",
       "title": "Quotidien",
-      "date": "01/12/2026",
-      "image": "revuedepresse/revue_2026-12-01_7.webp",
+      "date": "02/12/2026",
+      "image": "revuedepresse/revue_2026-12-02_7.webp",
       "link": "#",
-      "headline": "LA MASSIFICATION NE SE DECRETE PAS M7",
-      "verb": "ALERTE"
+      "headline": "SALL CORRIGE DIOMAVE 28%",
+      "verb": "CORRIGE"
     },
     {
       "id": "8",
       "title": "Quotidien",
-      "date": "01/12/2026",
-      "image": "revuedepresse/revue_2026-12-01_8.webp",
+      "date": "02/12/2026",
+      "image": "revuedepresse/revue_2026-12-02_8.webp",
       "link": "#",
-      "headline": "AU LENDEMAIN DE SA DÉFAITE = 26",
+      "headline": "au courage, à l’unité et à la solidarité. Un appel à la mobilisation qui traduit sa volonté de rassembler",
       "verb": "ALERTE"
     },
     {
       "id": "9",
-      "title": "Les Échos",
-      "date": "01/12/2026",
-      "image": "revuedepresse/revue_2026-12-01_9.webp",
+      "title": "Quotidien",
+      "date": "02/12/2026",
+      "image": "revuedepresse/revue_2026-12-02_9.webp",
       "link": "#",
-      "headline": "KEDOUGOU — TAMBACOUNDA DECRET N°2026-2416 METTANT EN VIGUEUR LA LFR APRÈS SA DÉFAITE FACE À ADA FASS 54 +",
+      "headline": "2 Ÿ A © (548 A 7",
       "verb": "ALERTE"
     },
     {
       "id": "10",
       "title": "Quotidien",
-      "date": "01/12/2026",
-      "image": "revuedepresse/revue_2026-12-01_10.webp",
+      "date": "02/12/2026",
+      "image": "revuedepresse/revue_2026-12-02_10.webp",
       "link": "#",
-      "headline": "Pastef exige de Diomaye — — mn",
-      "verb": "EXIGE"
+      "headline": "SOUS LA MENACE , DU MAIRE",
+      "verb": "MENACE"
     },
     {
       "id": "11",
       "title": "Quotidien",
-      "date": "01/12/2026",
-      "image": "revuedepresse/revue_2026-12-01_11.webp",
+      "date": "02/12/2026",
+      "image": "revuedepresse/revue_2026-12-02_11.webp",
       "link": "#",
-      "headline": "f >> ua cessé de lutter depuis",
-      "verb": "ALERTE"
+      "headline": "EN GOLÈRE MENACE L'ETAT ET",
+      "verb": "MENACE"
     },
     {
       "id": "12",
       "title": "Quotidien",
-      "date": "01/12/2026",
-      "image": "revuedepresse/revue_2026-12-01_12.webp",
+      "date": "02/12/2026",
+      "image": "revuedepresse/revue_2026-12-02_12.webp",
       "link": "#",
-      "headline": "al S Le CUSEMS dénonce des MR",
-      "verb": "DÉNONCE"
+      "headline": "U'EN EST-IL DES M4; ARRESTATION ? TE",
+      "verb": "ALERTE"
     },
     {
       "id": "13",
       "title": "Quotidien",
-      "date": "01/12/2026",
-      "image": "revuedepresse/revue_2026-12-01_13.webp",
+      "date": "02/12/2026",
+      "image": "revuedepresse/revue_2026-12-02_13.webp",
       "link": "#",
-      "headline": "AMADOU RACINE GUEYE, PRESIDENT DU MOUVE- MENT °JËFF AK NJARRIR, FONCE SUR LA MAIRIE...",
+      "headline": "KIIRAA PI FINE STRU PATION (ESS",
       "verb": "ALERTE"
     },
     {
       "id": "14",
       "title": "Quotidien",
-      "date": "01/12/2026",
-      "image": "revuedepresse/revue_2026-12-01_14.webp",
+      "date": "02/12/2026",
+      "image": "revuedepresse/revue_2026-12-02_14.webp",
       "link": "#",
-      "headline": "DETTE PUBLIQUE, LFR MISE EN VIGUEUR PAR DECRET, EMIGRATION CLANDESTINE",
+      "headline": "REBONDISSEMENT APRÈS 14 MOIS DE BATAILLE JUDICIAIRE EN 2025, LA HAUTE JURIDICTION SE DÉCLARAIT INCOMPÉTENTE, LE 12 NOVEMBR…",
       "verb": "ALERTE"
     },
     {
       "id": "15",
       "title": "L'As",
-      "date": "01/12/2026",
-      "image": "revuedepresse/revue_2026-12-01_15.webp",
+      "date": "02/12/2026",
+      "image": "revuedepresse/revue_2026-12-02_15.webp",
       "link": "#",
-      "headline": "QUOTIDIEN D'INFORMATIONS GÉNÉRALES É CRE RGE AIN AN ES ONU A] TOURNÉE PRÉSIDENTIELLE, PROJETS POUR TAMBACOUNDA, MASSIFICAT…",
+      "headline": "H réintégration de Sonko, Lfr 2026 de : Sonatel, l'Etat et les marchés",
       "verb": "ALERTE"
     },
     {
       "id": "16",
-      "title": "Quotidien",
-      "date": "01/12/2026",
-      "image": "revuedepresse/revue_2026-12-01_16.webp",
+      "title": "L'As",
+      "date": "02/12/2026",
+      "image": "revuedepresse/revue_2026-12-02_16.webp",
       "link": "#",
-      "headline": "DUO DE L'ANNÉE 2026",
-      "verb": "ALERTE"
+      "headline": ") Il révèle que des données n'ont pas été remontées, è",
+      "verb": "RÉVÈLE"
     },
     {
       "id": "17",
-      "title": "Quotidien",
-      "date": "01/12/2026",
-      "image": "revuedepresse/revue_2026-12-01_17.webp",
+      "title": "L'As",
+      "date": "02/12/2026",
+      "image": "revuedepresse/revue_2026-12-02_17.webp",
       "link": "#",
-      "headline": "Fe f = x 34 L'ECONOMISTE JEAN MA FAYE ALERTE",
-      "verb": "ALERTE"
+      "headline": ". A PEPRS accuse. Chaque jeune enterré dans l'Atlantique est un échec que vous",
+      "verb": "ACCUSE"
     },
     {
       "id": "18",
-      "title": "Le Soleil",
-      "date": "01/12/2026",
-      "image": "revuedepresse/revue_2026-12-01_18.webp",
+      "title": "Quotidien",
+      "date": "02/12/2026",
+      "image": "revuedepresse/revue_2026-12-02_18.webp",
       "link": "#",
-      "headline": "Une place bientôt dédiée aux tirailleurs à Paris. ÉCOLOGIQUE LS",
+      "headline": "QUOTIDIEN D'INFORMATIONS = -.",
       "verb": "ALERTE"
     },
     {
       "id": "19",
-      "title": "EnQuête",
-      "date": "01/12/2026",
-      "image": "revuedepresse/revue_2026-12-01_19.webp",
+      "title": "Tribune",
+      "date": "02/12/2026",
+      "image": "revuedepresse/revue_2026-12-02_19.webp",
       "link": "#",
-      "headline": "'8SS) dénonce une ruse et",
-      "verb": "DÉNONCE"
+      "headline": "Dans une tribune intitulée Le poids des mots, le devoir de la charge , l'écrivain et citoyen Hamidou Sall interpelle le pr…",
+      "verb": "CHARGE"
     },
     {
       "id": "20",
       "title": "Quotidien",
-      "date": "01/12/2026",
-      "image": "revuedepresse/revue_2026-12-01_20.webp",
+      "date": "02/12/2026",
+      "image": "revuedepresse/revue_2026-12-02_20.webp",
       "link": "#",
-      "headline": "L E VIH/SII 1. AE",
+      "headline": "LES JEUNES MEURENT EN MER, DIOMAYE AU CHEVET DE KIRAAŸ",
       "verb": "ALERTE"
     },
     {
       "id": "21",
       "title": "Quotidien",
-      "date": "01/12/2026",
-      "image": "revuedepresse/revue_2026-12-01_21.webp",
+      "date": "02/12/2026",
+      "image": "revuedepresse/revue_2026-12-02_21.webp",
       "link": "#",
-      "headline": "AFFAIRE NDIAGA SECH PRODUCTION CEREALIERE",
+      "headline": "EMPRISONNEMENT DE DIOMAYE FAYE P4 L'ECRIVAIN HAMIDOU",
       "verb": "ALERTE"
     },
     {
       "id": "22",
       "title": "Quotidien",
-      "date": "01/12/2026",
-      "image": "revuedepresse/revue_2026-12-01_22.webp",
+      "date": "02/12/2026",
+      "image": "revuedepresse/revue_2026-12-02_22.webp",
       "link": "#",
-      "headline": "DÉFAITE CONTRE ADA FASS ‘ PAS NOS JEUNESMOURIR [°° 2557",
+      "headline": "I! lui revient de veiller au respect de la Constitution, au maintien de l'ordre public et à la stabilité des institutions,",
       "verb": "ALERTE"
     },
     {
       "id": "23",
-      "title": "Quotidien",
-      "date": "01/12/2026",
-      "image": "revuedepresse/revue_2026-12-01_23.webp",
+      "title": "EnQuête",
+      "date": "02/12/2026",
+      "image": "revuedepresse/revue_2026-12-02_23.webp",
       "link": "#",
-      "headline": "ASS Le CUSEMS dénonce des",
-      "verb": "DÉNONCE"
+      "headline": "LA COMMISSION D'ENQUÊTE PARLEMENTAIRE PLANCHE SUR LE PATRIMOINE BÂT! DE L'ETAT LA MA DE L'EX-MINISTRE MOR",
+      "verb": "ALERTE"
     },
     {
       "id": "24",
       "title": "Quotidien",
-      "date": "01/12/2026",
-      "image": "revuedepresse/revue_2026-12-01_24.webp",
+      "date": "02/12/2026",
+      "image": "revuedepresse/revue_2026-12-02_24.webp",
       "link": "#",
-      "headline": "stratégique pour le pays Pages 4-5 Alerte rouge à",
+      "headline": "BALLON D'OR AFRICAIN 2026",
       "verb": "ALERTE"
     },
     {
       "id": "25",
-      "title": "Sud Quotidien",
-      "date": "01/12/2026",
-      "image": "revuedepresse/revue_2026-12-01_25.webp",
+      "title": "Quotidien",
+      "date": "02/12/2026",
+      "image": "revuedepresse/revue_2026-12-02_25.webp",
       "link": "#",
-      "headline": "= parler à ses fans. \\Æ prise pour cible",
-      "verb": "CIBLE"
+      "headline": "@ Thiobane dénonce 16",
+      "verb": "DÉNONCE"
     },
     {
       "id": "26",
       "title": "Quotidien",
-      "date": "01/12/2026",
-      "image": "revuedepresse/revue_2026-12-01_26.webp",
+      "date": "02/12/2026",
+      "image": "revuedepresse/revue_2026-12-02_26.webp",
       "link": "#"
     },
     {
       "id": "27",
       "title": "Quotidien",
-      "date": "01/12/2026",
-      "image": "revuedepresse/revue_2026-12-01_27.webp",
+      "date": "02/12/2026",
+      "image": "revuedepresse/revue_2026-12-02_27.webp",
       "link": "#"
     },
     {
       "id": "28",
       "title": "Quotidien",
-      "date": "01/12/2026",
-      "image": "revuedepresse/revue_2026-12-01_28.webp",
+      "date": "02/12/2026",
+      "image": "revuedepresse/revue_2026-12-02_28.webp",
       "link": "#"
     },
     {
       "id": "29",
       "title": "Quotidien",
-      "date": "01/12/2026",
-      "image": "revuedepresse/revue_2026-12-01_29.webp",
+      "date": "02/12/2026",
+      "image": "revuedepresse/revue_2026-12-02_29.webp",
       "link": "#"
     },
     {
       "id": "30",
       "title": "Quotidien",
-      "date": "01/12/2026",
-      "image": "revuedepresse/revue_2026-12-01_30.webp",
+      "date": "02/12/2026",
+      "image": "revuedepresse/revue_2026-12-02_30.webp",
       "link": "#"
     },
     {
       "id": "31",
       "title": "Quotidien",
-      "date": "01/12/2026",
-      "image": "revuedepresse/revue_2026-12-01_31.webp",
+      "date": "02/12/2026",
+      "image": "revuedepresse/revue_2026-12-02_31.webp",
       "link": "#"
     },
     {
       "id": "32",
       "title": "Quotidien",
-      "date": "01/12/2026",
-      "image": "revuedepresse/revue_2026-12-01_32.webp",
+      "date": "02/12/2026",
+      "image": "revuedepresse/revue_2026-12-02_32.webp",
       "link": "#"
     },
     {
       "id": "33",
       "title": "Quotidien",
-      "date": "01/12/2026",
-      "image": "revuedepresse/revue_2026-12-01_33.webp",
+      "date": "02/12/2026",
+      "image": "revuedepresse/revue_2026-12-02_33.webp",
       "link": "#"
     },
     {
       "id": "34",
       "title": "Quotidien",
-      "date": "01/12/2026",
-      "image": "revuedepresse/revue_2026-12-01_34.webp",
+      "date": "02/12/2026",
+      "image": "revuedepresse/revue_2026-12-02_34.webp",
       "link": "#"
     },
     {
       "id": "35",
       "title": "Quotidien",
-      "date": "01/12/2026",
-      "image": "revuedepresse/revue_2026-12-01_35.webp",
+      "date": "02/12/2026",
+      "image": "revuedepresse/revue_2026-12-02_35.webp",
       "link": "#"
     },
     {
       "id": "36",
       "title": "Quotidien",
-      "date": "01/12/2026",
-      "image": "revuedepresse/revue_2026-12-01_36.webp",
+      "date": "02/12/2026",
+      "image": "revuedepresse/revue_2026-12-02_36.webp",
       "link": "#"
     },
     {
       "id": "37",
       "title": "Quotidien",
-      "date": "01/12/2026",
-      "image": "revuedepresse/revue_2026-12-01_37.webp",
+      "date": "02/12/2026",
+      "image": "revuedepresse/revue_2026-12-02_37.webp",
       "link": "#"
     },
     {
       "id": "38",
       "title": "Quotidien",
-      "date": "01/12/2026",
-      "image": "revuedepresse/revue_2026-12-01_38.webp",
+      "date": "02/12/2026",
+      "image": "revuedepresse/revue_2026-12-02_38.webp",
       "link": "#"
     },
     {
       "id": "39",
       "title": "Quotidien",
-      "date": "01/12/2026",
-      "image": "revuedepresse/revue_2026-12-01_39.webp",
+      "date": "02/12/2026",
+      "image": "revuedepresse/revue_2026-12-02_39.webp",
       "link": "#"
     },
     {
       "id": "40",
       "title": "Quotidien",
-      "date": "01/12/2026",
-      "image": "revuedepresse/revue_2026-12-01_40.webp",
+      "date": "02/12/2026",
+      "image": "revuedepresse/revue_2026-12-02_40.webp",
       "link": "#"
     },
     {
       "id": "41",
       "title": "Quotidien",
-      "date": "01/12/2026",
-      "image": "revuedepresse/revue_2026-12-01_41.webp",
+      "date": "02/12/2026",
+      "image": "revuedepresse/revue_2026-12-02_41.webp",
       "link": "#"
     },
     {
       "id": "42",
       "title": "Quotidien",
-      "date": "01/12/2026",
-      "image": "revuedepresse/revue_2026-12-01_42.webp",
+      "date": "02/12/2026",
+      "image": "revuedepresse/revue_2026-12-02_42.webp",
       "link": "#"
     },
     {
       "id": "43",
       "title": "Quotidien",
-      "date": "01/12/2026",
-      "image": "revuedepresse/revue_2026-12-01_43.webp",
+      "date": "02/12/2026",
+      "image": "revuedepresse/revue_2026-12-02_43.webp",
       "link": "#"
     },
     {
       "id": "44",
       "title": "Quotidien",
-      "date": "01/12/2026",
-      "image": "revuedepresse/revue_2026-12-01_44.webp",
+      "date": "02/12/2026",
+      "image": "revuedepresse/revue_2026-12-02_44.webp",
+      "link": "#"
+    },
+    {
+      "id": "45",
+      "title": "Quotidien",
+      "date": "02/12/2026",
+      "image": "revuedepresse/revue_2026-12-02_45.webp",
       "link": "#"
     }
   ],
-  "last_ocr_update": "2026-12-01T08:02:13.161Z"
+  "last_ocr_update": "2026-12-02T07:40:34.788Z"
 }
