@@ -1,6 +1,36 @@
 {
-  "last_updated": "2026-12-05T11:10:13.766Z",
+  "last_updated": "2026-12-05T11:13:35.152Z",
   "news": [
+    {
+      "id": "8109",
+      "title": "Goudomp : 200 cartes d'égalité des chances remises aux autorités",
+      "excerpt": "La Journée internationale des personnes vivant avec un handicap a été célébrée le 3 décembre à Simbandi Brassou, dans le département de Goudomp (région de Sédhiou).",
+      "content": "La Journée internationale des personnes vivant avec un handicap a été célébrée le 3 décembre à Simbandi Brassou, dans le département de Goudomp (région de Sédhiou).",
+      "date": "05/12/2026",
+      "source": "Seneweb",
+      "link": "https://www.seneweb.com/fr/news/Societe/goudomp-200-cartes-degalite-des-chances-remises-aux-autorites_n_999005593.html",
+      "category": "Politique",
+      "author": "Collecte automatique ProjetBI",
+      "image": "",
+      "image_url": "",
+      "promise_id": "promise_60",
+      "created_at": "2026-12-05T11:12:17.000Z"
+    },
+    {
+      "id": "8110",
+      "title": "Trois pétroliers attaqués au large des Émirats (agences maritimes)",
+      "excerpt": "Trois pétroliers ont été la cible d'attaques près du port émirati de Fujairah dans le golfe d'Oman, au sud du détroit d'Ormuz, selon des agences de sécurité maritimes britanniques.Vendredi, un premier…",
+      "content": "Trois pétroliers ont été la cible d'attaques près du port émirati de Fujairah dans le golfe d'Oman, au sud du détroit d'Ormuz, selon des agences de sécurité maritimes britanniques.Vendredi, un premier…",
+      "date": "05/12/2026",
+      "source": "Seneweb",
+      "link": "https://www.seneweb.com/fr/news/International/trois-petroliers-attaques-au-large-des-emirats-agences-maritimes_n_999005592.html",
+      "category": "Infrastructures",
+      "author": "Collecte automatique ProjetBI",
+      "image": "",
+      "image_url": "",
+      "promise_id": "promise_46",
+      "created_at": "2026-12-05T11:07:44.000Z"
+    },
     {
       "id": "8015",
       "title": "Ukraine : l'UE affirme que les attaques russes \"systématiques\" contre des civils pourraient constituer des \"crimes de guerre\"",
