@@ -1,273 +1,336 @@
 {
-  "last_updated": "2026-12-05T11:11:58.438Z",
+  "last_updated": "2026-12-07T07:13:46.844Z",
   "press": [
     {
       "id": "1",
-      "title": "L'As",
-      "date": "05/12/2026",
-      "image": "revuedepresse/revue_2026-12-05_1.webp",
+      "title": "L'Info",
+      "date": "07/12/2026",
+      "image": "revuedepresse/revue_2026-12-07_1.webp",
       "link": "#",
-      "headline": "PONSABI = a ni au Séségal ï - affronte æ Er [mt",
-      "verb": "AFFRONTE"
+      "headline": "niet GES Le séméGaÜN’A PAS OUBLIÉ, LA CAF La cales icons 45218 pa io See",
+      "verb": "ALERTE"
     },
     {
       "id": "2",
-      "title": "Quotidien",
-      "date": "05/12/2026",
-      "image": "revuedepresse/revue_2026-12-05_2.webp",
+      "title": "Walf Quotidien",
+      "date": "07/12/2026",
+      "image": "revuedepresse/revue_2026-12-07_2.webp",
       "link": "#",
-      "headline": "(01 VISITE DU PRESIDENT IMPOTS, DOMAINES, CADASTRE ET TRESOR",
+      "headline": "DEBUT DES RAPATRIEMENTS DE OMBLE © DR MALAO KANTE, ANALYSTE POLITIQUE :",
       "verb": "ALERTE"
     },
     {
       "id": "3",
-      "title": "Quotidien",
-      "date": "05/12/2026",
-      "image": "revuedepresse/revue_2026-12-05_3.webp",
+      "title": "Le Mandat",
+      "date": "07/12/2026",
+      "image": "revuedepresse/revue_2026-12-07_3.webp",
       "link": "#",
-      "headline": "ÉLECTION PRÉSIDENTIELLE EN GAMBIE CAMPAGNE DE COMMERCIALISATION DE L'ARACHIDE 2026-2027",
+      "headline": "SOLUTIONS ÉMIGRATION ET NAUFRAGES EN SÉRIE PPATTIEEE",
       "verb": "ALERTE"
     },
     {
       "id": "4",
-      "title": "Quotidien",
-      "date": "05/12/2026",
-      "image": "revuedepresse/revue_2026-12-05_4.webp",
+      "title": "Les Échos",
+      "date": "07/12/2026",
+      "image": "revuedepresse/revue_2026-12-07_4.webp",
       "link": "#",
-      "headline": "; dénonce les visas supplémentaires imposés :",
-      "verb": "DÉNONCE"
+      "headline": "Seul hic : le calendrier du Sénat menace sa nomination [P3",
+      "verb": "MENACE"
     },
     {
       "id": "5",
       "title": "Quotidien",
-      "date": "05/12/2026",
-      "image": "revuedepresse/revue_2026-12-05_5.webp",
+      "date": "07/12/2026",
+      "image": "revuedepresse/revue_2026-12-07_5.webp",
       "link": "#",
-      "headline": "Diomaye attendu aujourd’hui :CANBEACHSOCCER Finale",
-      "verb": "ALERTE"
+      "headline": "LEPRÉSIDENT ADAMA MP L'AUTOPSIE RÉVÈLE",
+      "verb": "RÉVÈLE"
     },
     {
       "id": "6",
       "title": "Quotidien",
-      "date": "05/12/2026",
-      "image": "revuedepresse/revue_2026-12-05_6.webp",
+      "date": "07/12/2026",
+      "image": "revuedepresse/revue_2026-12-07_6.webp",
       "link": "#",
-      "headline": "1’ = 76 499 08 80 2500 DE NOTRE ÉNVOYÉ SPÉCIAL, OUMAR NDIAYE PAGE20",
+      "headline": "PASTEHEN, BARROW BARRE :*.#",
       "verb": "ALERTE"
     },
     {
       "id": "7",
-      "title": "Quotidien",
-      "date": "05/12/2026",
-      "image": "revuedepresse/revue_2026-12-05_7.webp",
+      "title": "Le Mandat",
+      "date": "07/12/2026",
+      "image": "revuedepresse/revue_2026-12-07_7.webp",
       "link": "#",
-      "headline": "RAPATRIEMENT DES MIGRANTS DE DAHLA",
-      "verb": "ALERTE"
+      "headline": "> Une agonle racontée par sa famille qui réclame la vérité RE et s'offrent une",
+      "verb": "RÉCLAME"
     },
     {
       "id": "8",
       "title": "L'As",
-      "date": "05/12/2026",
-      "image": "revuedepresse/revue_2026-12-05_8.webp",
+      "date": "07/12/2026",
+      "image": "revuedepresse/revue_2026-12-07_8.webp",
       "link": "#",
-      "headline": "LUTTE CONTRE L'ÉMIGRATION IRRÉGULIÈRE ; ET SOLUTIONS ! 5",
+      "headline": "CAN BEACH SOCCER 2026 ELECTRIFICATION RURALE",
       "verb": "ALERTE"
     },
     {
       "id": "9",
-      "title": "Les Échos",
-      "date": "05/12/2026",
-      "image": "revuedepresse/revue_2026-12-05_9.webp",
+      "title": "L'As",
+      "date": "07/12/2026",
+      "image": "revuedepresse/revue_2026-12-07_9.webp",
       "link": "#",
-      "headline": "OUSMANE SONKO, EN VISITE À BARGNY, AVERTIT ENQUÊTE SUR L'EMPLOI LA RÉMUNÉRATION ET LES HEURES DE TRAVAIL AU 2 TRIMESTRE 20…",
-      "verb": "ALERTE"
+      "headline": "ÿ humilie encore",
+      "verb": "HUMILIE"
     },
     {
       "id": "10",
       "title": "Quotidien",
-      "date": "05/12/2026",
-      "image": "revuedepresse/revue_2026-12-05_10.webp",
+      "date": "07/12/2026",
+      "image": "revuedepresse/revue_2026-12-07_10.webp",
       "link": "#",
-      "headline": "AGENDA NATIONAL DE TRANSFORMATION ===",
+      "headline": "AGENDA NATIONAL DE TRANSFORMATION == SERAREITEREIEE RATE",
       "verb": "ALERTE"
     },
     {
       "id": "11",
       "title": "Quotidien",
-      "date": "05/12/2026",
-      "image": "revuedepresse/revue_2026-12-05_11.webp",
+      "date": "07/12/2026",
+      "image": "revuedepresse/revue_2026-12-07_11.webp",
       "link": "#",
-      "headline": "QUOTIDIEN D'INFORMATIONS GÉNÉRALES INAUGURATION DE L'USINE DE DESSALEMENT DES MAMELLES",
+      "headline": "= 1,08 ) 1 5 M 4 24",
       "verb": "ALERTE"
     },
     {
       "id": "12",
-      "title": "L'Indépendant",
-      "date": "05/12/2026",
-      "image": "revuedepresse/revue_2026-12-05_12.webp",
+      "title": "L'As",
+      "date": "07/12/2026",
+      "image": "revuedepresse/revue_2026-12-07_12.webp",
       "link": "#",
-      "headline": "LA HAYE PAYS-BAS 25 EME SESSION ASSEMBLÉE } ‘ DES ÉTATS PARTIES AU STATUT DE ROME",
-      "verb": "ALERTE"
+      "headline": "A ( ] à ( POUR SAUVER décharge le Maroc et",
+      "verb": "CHARGE"
     },
     {
       "id": "13",
-      "title": "Quotidien",
-      "date": "05/12/2026",
-      "image": "revuedepresse/revue_2026-12-05_13.webp",
+      "title": "L'Info",
+      "date": "07/12/2026",
+      "image": "revuedepresse/revue_2026-12-07_13.webp",
       "link": "#",
-      "headline": "ENTRE PLAINTE ET DÉFÉREMENT AU PARQUET ;",
+      "headline": "CAN BEACH SOCCER 2026 LE SENEGAL CHAMPION D'AFRIQUE",
       "verb": "ALERTE"
     },
     {
       "id": "14",
       "title": "Quotidien",
-      "date": "05/12/2026",
-      "image": "revuedepresse/revue_2026-12-05_14.webp",
+      "date": "07/12/2026",
+      "image": "revuedepresse/revue_2026-12-07_14.webp",
       "link": "#",
-      "headline": "[ CHASSE-CROISE ENTRE DIOMAYE, SONKO ET LES AUTRES À BARGNY",
+      "headline": "DRAME MIGRATOIRE CONDOLEANCES A BARGNY > 2404 12 SÉNÉGALAIS DE",
       "verb": "ALERTE"
     },
     {
       "id": "15",
-      "title": "Quotidien",
-      "date": "05/12/2026",
-      "image": "revuedepresse/revue_2026-12-05_15.webp",
+      "title": "L'As",
+      "date": "07/12/2026",
+      "image": "revuedepresse/revue_2026-12-07_15.webp",
       "link": "#",
-      "headline": "A ERREURS SOS CNE IE ET = = MOTION NATION",
+      "headline": "PRÉSIDENTIELLE EN GAMBIE (P.2) ENTRETIEN AVEC SOURCE A TV AUTOUR DU DRAME MIGRATOIRE, DES MESURES",
       "verb": "ALERTE"
     },
     {
       "id": "16",
       "title": "Quotidien",
-      "date": "05/12/2026",
-      "image": "revuedepresse/revue_2026-12-05_16.webp",
+      "date": "07/12/2026",
+      "image": "revuedepresse/revue_2026-12-07_16.webp",
       "link": "#",
-      "headline": "MANIFESTATIONS D’HIER À YOFF SUR FOND DE RÉVOLTE SUITE À LA DISPARITION PRÉSUMÉE D’UNE PIROGUE EN MER",
-      "verb": "ALERTE"
+      "headline": ",; réclame la réciprocité",
+      "verb": "RÉCLAME"
     },
     {
       "id": "17",
-      "title": "Quotidien",
-      "date": "05/12/2026",
-      "image": "revuedepresse/revue_2026-12-05_17.webp",
+      "title": "L'As",
+      "date": "07/12/2026",
+      "image": "revuedepresse/revue_2026-12-07_17.webp",
       "link": "#",
-      "headline": "INDICE DE DÉVELOPPEMENT HUMAIN PIROGUE DISPARUE DEPUIS LE 9 NOVEMBRE",
+      "headline": "BEACH SOCCER : CAN 2026 (FINALE) B …- ON - V6 © #* ;",
       "verb": "ALERTE"
     },
     {
       "id": "18",
       "title": "Quotidien",
-      "date": "05/12/2026",
-      "image": "revuedepresse/revue_2026-12-05_18.webp",
+      "date": "07/12/2026",
+      "image": "revuedepresse/revue_2026-12-07_18.webp",
       "link": "#",
-      "headline": "PODOR . FESTIVAL BLUES DU FLEUVE 1510, OCR MANIFESTATIONS À YOFF DRAME DE BARGNY",
+      "headline": "‘Malgré la fronde à la Dgid. CANBENCHSOCCER Champion GAMBIE Réélu Président",
       "verb": "ALERTE"
     },
     {
       "id": "19",
-      "title": "Walf Quotidien",
-      "date": "05/12/2026",
-      "image": "revuedepresse/revue_2026-12-05_19.webp",
+      "title": "Le Mandat",
+      "date": "07/12/2026",
+      "image": "revuedepresse/revue_2026-12-07_19.webp",
       "link": "#",
-      "headline": "Pastef réplique et précise que le Parti n'a jamais démarché un groupe de presse",
+      "headline": "QUOTIDIEN D'INFORMATIONS GÉNÉRALES —",
       "verb": "ALERTE"
     },
     {
       "id": "20",
-      "title": "Quotidien",
-      "date": "05/12/2026",
-      "image": "revuedepresse/revue_2026-12-05_20.webp",
+      "title": "Le Mandat",
+      "date": "07/12/2026",
+      "image": "revuedepresse/revue_2026-12-07_20.webp",
       "link": "#",
-      "headline": "QUOTIDIEN D'INFORMATIONS GÉNÉRALES — W (5508 BARGNY ET LA CONSCIENCE",
-      "verb": "ALERTE"
+      "headline": "Des rescapés de Bargny pris en charge psychologiquement. pacesaAs",
+      "verb": "CHARGE"
     },
     {
       "id": "21",
-      "title": "Le Mandat",
-      "date": "05/12/2026",
-      "image": "revuedepresse/revue_2026-12-05_21.webp",
+      "title": "Quotidien",
+      "date": "07/12/2026",
+      "image": "revuedepresse/revue_2026-12-07_21.webp",
       "link": "#",
-      "headline": "DIOMAYE-SONKO : LE NN COULOIR EST VOTRE",
+      "headline": "RR7 TP DIONEMAR À BOUT D'ESPOIR 0 ST ER QE 0 7 A,",
       "verb": "ALERTE"
     },
     {
       "id": "22",
-      "title": "Walf Quotidien",
-      "date": "05/12/2026",
-      "image": "revuedepresse/revue_2026-12-05_22.webp",
+      "title": "Le Mandat",
+      "date": "07/12/2026",
+      "image": "revuedepresse/revue_2026-12-07_22.webp",
       "link": "#",
-      "headline": "Le patron de presse réaffirme l'indépendance éditoriale de Walf et rejette les étiquettes poli-",
-      "verb": "REJETTE"
+      "headline": "LA VICTOIRE DE BARROW, UN , , PATRICE MOTSEPE HUÉ À SALY : ,",
+      "verb": "ALERTE"
     },
     {
       "id": "23",
-      "title": "Walf Quotidien",
-      "date": "05/12/2026",
-      "image": "revuedepresse/revue_2026-12-05_23.webp",
+      "title": "Record",
+      "date": "07/12/2026",
+      "image": "revuedepresse/revue_2026-12-07_23.webp",
       "link": "#",
-      "headline": "P3 KIIRAAY THIES",
+      "headline": "L'ESPAGNE À ENREGISTRE VE 920 04 MDIAYE INVITE",
       "verb": "ALERTE"
     },
     {
       "id": "24",
       "title": "Quotidien",
-      "date": "05/12/2026",
-      "image": "revuedepresse/revue_2026-12-05_24.webp",
+      "date": "07/12/2026",
+      "image": "revuedepresse/revue_2026-12-07_24.webp",
       "link": "#",
-      "headline": "FAUT-IL BRULER LA CAF ? :",
+      "headline": "QUE PARTENARIAT % LES COMMERÇANTS ADOPTENT DES",
       "verb": "ALERTE"
     },
     {
       "id": "25",
-      "title": "Quotidien",
-      "date": "05/12/2026",
-      "image": "revuedepresse/revue_2026-12-05_25.webp",
+      "title": "L'Évidence",
+      "date": "07/12/2026",
+      "image": "revuedepresse/revue_2026-12-07_25.webp",
       "link": "#",
-      "headline": "SAMEDI 5 & DIMANCHE 6 CAF AWARDS 2026 PIROGUE PORTÉE DISPARUE",
+      "headline": "PAPE MODOU CISSÉ, RÉPUBLIQUE DES> METIER DOMOU DAARA DE KIRAAY",
       "verb": "ALERTE"
     },
     {
       "id": "26",
       "title": "Quotidien",
-      "date": "05/12/2026",
-      "image": "revuedepresse/revue_2026-12-05_26.webp",
+      "date": "07/12/2026",
+      "image": "revuedepresse/revue_2026-12-07_26.webp",
       "link": "#"
     },
     {
       "id": "27",
       "title": "Quotidien",
-      "date": "05/12/2026",
-      "image": "revuedepresse/revue_2026-12-05_27.webp",
+      "date": "07/12/2026",
+      "image": "revuedepresse/revue_2026-12-07_27.webp",
       "link": "#"
     },
     {
       "id": "28",
       "title": "Quotidien",
-      "date": "05/12/2026",
-      "image": "revuedepresse/revue_2026-12-05_28.webp",
+      "date": "07/12/2026",
+      "image": "revuedepresse/revue_2026-12-07_28.webp",
       "link": "#"
     },
     {
       "id": "29",
       "title": "Quotidien",
-      "date": "05/12/2026",
-      "image": "revuedepresse/revue_2026-12-05_29.webp",
+      "date": "07/12/2026",
+      "image": "revuedepresse/revue_2026-12-07_29.webp",
       "link": "#"
     },
     {
       "id": "30",
       "title": "Quotidien",
-      "date": "05/12/2026",
-      "image": "revuedepresse/revue_2026-12-05_30.webp",
+      "date": "07/12/2026",
+      "image": "revuedepresse/revue_2026-12-07_30.webp",
       "link": "#"
     },
     {
       "id": "31",
-      "title": "Le Populaire",
-      "date": "05/12/2026",
-      "image": "revuedepresse/revue_2026-12-05_31.webp",
+      "title": "Quotidien",
+      "date": "07/12/2026",
+      "image": "revuedepresse/revue_2026-12-07_31.webp",
+      "link": "#"
+    },
+    {
+      "id": "32",
+      "title": "Quotidien",
+      "date": "07/12/2026",
+      "image": "revuedepresse/revue_2026-12-07_32.webp",
+      "link": "#"
+    },
+    {
+      "id": "33",
+      "title": "Quotidien",
+      "date": "07/12/2026",
+      "image": "revuedepresse/revue_2026-12-07_33.webp",
+      "link": "#"
+    },
+    {
+      "id": "34",
+      "title": "Quotidien",
+      "date": "07/12/2026",
+      "image": "revuedepresse/revue_2026-12-07_34.webp",
+      "link": "#"
+    },
+    {
+      "id": "35",
+      "title": "Quotidien",
+      "date": "07/12/2026",
+      "image": "revuedepresse/revue_2026-12-07_35.webp",
+      "link": "#"
+    },
+    {
+      "id": "36",
+      "title": "Quotidien",
+      "date": "07/12/2026",
+      "image": "revuedepresse/revue_2026-12-07_36.webp",
+      "link": "#"
+    },
+    {
+      "id": "37",
+      "title": "Quotidien",
+      "date": "07/12/2026",
+      "image": "revuedepresse/revue_2026-12-07_37.webp",
+      "link": "#"
+    },
+    {
+      "id": "38",
+      "title": "Quotidien",
+      "date": "07/12/2026",
+      "image": "revuedepresse/revue_2026-12-07_38.webp",
+      "link": "#"
+    },
+    {
+      "id": "39",
+      "title": "Quotidien",
+      "date": "07/12/2026",
+      "image": "revuedepresse/revue_2026-12-07_39.webp",
+      "link": "#"
+    },
+    {
+      "id": "40",
+      "title": "Quotidien",
+      "date": "07/12/2026",
+      "image": "revuedepresse/revue_2026-12-07_40.webp",
       "link": "#"
     }
   ],
-  "last_ocr_update": "2026-12-05T11:13:22.020Z"
+  "last_ocr_update": "2026-12-07T07:14:15.161Z"
 }
