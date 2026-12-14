@@ -385,15 +385,15 @@
       "created_at": "2026-12-12T21:08:36.200738+00:00"
     },
     {
-      "type": "news",
-      "promise_id": null,
+      "type": "promise_update",
+      "promise_id": "promise_139",
       "title": "Conseil des ministres du 10 décembre 2026 - Gouvernement du Sénégal",
       "description": "Conseil des ministres du 10 décembre 2026&nbsp;&nbsp;Gouvernement du Sénégal",
       "source": "Gouvernement du Sénégal",
       "source_url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQTnd0aHZ3Y3FNSWxMS0VJMHdxeHJnYVhxQkpFWXdENDV0NU5TZUF4RE15LTdTYXBQYXhVc1p6Xy1UclNiejZqV1BmdVNzRzRZQnQ2aW92bEt0eE5BY1RpRnhLOHNQTThydDVhUXVJNVhrSGJBYURTWWZmTHdhRGcxeEc2WVlkUElnOVlwXy1md3NmbmRP?oc=5",
       "date": "2026-12-12",
-      "domain": "Politique",
-      "confidence": 0.6,
+      "domain": "Finances",
+      "confidence": 0.9,
       "keywords": [],
       "id": "draft_20261212210836_8",
       "_dedup_key": "54aa595d39327630",
@@ -3201,5 +3201,5 @@
       "created_at": "2026-11-20T14:27:50.237522+00:00"
     }
   ],
-  "last_updated": "2026-12-14T07:49:04.092Z"
+  "last_updated": "2026-12-14T07:49:17.327Z"
 }
