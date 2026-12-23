@@ -1,357 +1,371 @@
 {
-  "last_updated": "2026-12-22T08:02:02.009Z",
+  "last_updated": "2026-12-23T07:56:42.995Z",
   "press": [
     {
       "id": "1",
-      "title": "EnQuête",
-      "date": "22/12/2026",
-      "image": "revuedepresse/revue_2026-12-22_1.webp",
+      "title": "Walf Quotidien",
+      "date": "23/12/2026",
+      "image": "revuedepresse/revue_2026-12-23_1.webp",
       "link": "#",
-      "headline": "APE NES L'ÉVIDENCE POINT EXO",
+      "headline": "sie \\ci te ati dune ratson Pete s dde T (PISE de 13 tire argrangé 727 étiacus dans tas ss EE 0 T0 A Sr Te",
       "verb": "ALERTE"
     },
     {
       "id": "2",
-      "title": "Quotidien",
-      "date": "22/12/2026",
-      "image": "revuedepresse/revue_2026-12-22_2.webp",
+      "title": "Walf Quotidien",
+      "date": "23/12/2026",
+      "image": "revuedepresse/revue_2026-12-23_2.webp",
       "link": "#",
-      "headline": "@ Le Comité exige que le Sénégal sollicite auprès de tous ses autres",
-      "verb": "EXIGE"
+      "headline": "PROGRAMME ECONOMIQUE ET FINANCIER AVEC LE FMI",
+      "verb": "ALERTE"
     },
     {
       "id": "3",
       "title": "Quotidien",
-      "date": "22/12/2026",
-      "image": "revuedepresse/revue_2026-12-22_3.webp",
+      "date": "23/12/2026",
+      "image": "revuedepresse/revue_2026-12-23_3.webp",
       "link": "#",
-      "headline": "Cours collectifs généraux et intensifs en présence ou en ligne",
+      "headline": "ACCORD AVEC LE FMI FATIMA MBENGUE, DG ONPN",
       "verb": "ALERTE"
     },
     {
       "id": "4",
-      "title": "Quotidien",
-      "date": "22/12/2026",
-      "image": "revuedepresse/revue_2026-12-22_4.webp",
+      "title": "L'As",
+      "date": "23/12/2026",
+      "image": "revuedepresse/revue_2026-12-23_4.webp",
       "link": "#",
-      "headline": "Une première tranche de 275 millions de DTS, équivalant à environ 365 millions de Fe , ns",
-      "verb": "TRANCHE"
+      "headline": "; © Grosses interrogations sur 118 Billets de match, primes /— Dam. À",
+      "verb": "ALERTE"
     },
     {
       "id": "5",
-      "title": "Les Échos",
-      "date": "22/12/2026",
-      "image": "revuedepresse/revue_2026-12-22_5.webp",
+      "title": "Quotidien",
+      "date": "23/12/2026",
+      "image": "revuedepresse/revue_2026-12-23_5.webp",
       "link": "#",
-      "headline": "Can 2025, Mondial 2026, Demba Diop... Me Moussa Sarr dénonce les interdictions administratives de sortie",
-      "verb": "DÉNONCE"
+      "headline": "æ ee Sonko veut aujourd'hui les dividendes d’un processus dont il n'a ni maîtrisé les résultats ni assumé les insuffisances.",
+      "verb": "ALERTE"
     },
     {
       "id": "6",
-      "title": "L'Info",
-      "date": "22/12/2026",
-      "image": "revuedepresse/revue_2026-12-22_6.webp",
+      "title": "Quotidien",
+      "date": "23/12/2026",
+      "image": "revuedepresse/revue_2026-12-23_6.webp",
       "link": "#",
-      "headline": "DISTINCTIONS ET DÉCORATIONS À L’ORDRE NATIONAL DU LION DIOMAYE HONORE LES ANCIENS",
+      "headline": "DÉGÂTS DES FEUX DE HECTARES RAVAGÉS",
       "verb": "ALERTE"
     },
     {
       "id": "7",
-      "title": "Quotidien",
-      "date": "22/12/2026",
-      "image": "revuedepresse/revue_2026-12-22_7.webp",
+      "title": "Les Échos",
+      "date": "23/12/2026",
+      "image": "revuedepresse/revue_2026-12-23_7.webp",
       "link": "#",
-      "headline": "ADMINISTRATION CENTRALE , 03 LE POOL JUDICIAIRE FINANCIER SÉNÉGALAIS À L'ÉPREUVE DE SA RÉFORME PA",
+      "headline": "CAN ET MONDIAL 2026 : LA FSF DÉVOILE SES COMPTES EN OR ACCORD CONCLU AVEC LE FMI",
       "verb": "ALERTE"
     },
     {
       "id": "8",
-      "title": "Quotidien",
-      "date": "22/12/2026",
-      "image": "revuedepresse/revue_2026-12-22_8.webp",
+      "title": "L'As",
+      "date": "23/12/2026",
+      "image": "revuedepresse/revue_2026-12-23_8.webp",
       "link": "#",
-      "headline": "CAMPAGNE ARACHIDIÈRE 0. N 4 17. 1243 MMFAHDSIAQ",
-      "verb": "ALERTE"
+      "headline": "Le coup de gueule de Momar Ndiaye qui dénonce des démarches solitaires @ On n'a pas besoin de diviser pour mieux régner",
+      "verb": "DÉNONCE"
     },
     {
       "id": "9",
-      "title": "Libération",
-      "date": "22/12/2026",
-      "image": "revuedepresse/revue_2026-12-22_9.webp",
+      "title": "Quotidien",
+      "date": "23/12/2026",
+      "image": "revuedepresse/revue_2026-12-23_9.webp",
       "link": "#",
-      "headline": "LIGUE 1 - 4 POINTS SUR 30 POSSIBLES AUS EP GLEN VES EE,",
+      "headline": "NNEI RE MIIARNS A NOEL DE MILLIARDS @*",
       "verb": "ALERTE"
     },
     {
       "id": "10",
-      "title": "L'Info",
-      "date": "22/12/2026",
-      "image": "revuedepresse/revue_2026-12-22_10.webp",
+      "title": "L'As",
+      "date": "23/12/2026",
+      "image": "revuedepresse/revue_2026-12-23_10.webp",
       "link": "#",
-      "headline": "EN NFRIORITÉ MUMERIQUE, ASTON VILA 'INPOSE SUR LA PELOUSÉ DE HESE",
+      "headline": "FMI- GOUVERNEMENT DU SÉNÉGAL LUTTE CONTRE LE CANCER ===",
       "verb": "ALERTE"
     },
     {
       "id": "11",
-      "title": "Vox Populi",
-      "date": "22/12/2026",
-      "image": "revuedepresse/revue_2026-12-22_11.webp",
+      "title": "L'Info",
+      "date": "23/12/2026",
+      "image": "revuedepresse/revue_2026-12-23_11.webp",
       "link": "#",
-      "headline": "REFORME DU CODE DE PROCEDURE PENALE",
+      "headline": "ublics face aux lobbies Du grand théâtre au théâtre parlementaire: Le IE fédé Mamadou Baidy Bilel Bocoum",
       "verb": "ALERTE"
     },
     {
       "id": "12",
-      "title": "Quotidien",
-      "date": "22/12/2026",
-      "image": "revuedepresse/revue_2026-12-22_12.webp",
+      "title": "L'As",
+      "date": "23/12/2026",
+      "image": "revuedepresse/revue_2026-12-23_12.webp",
       "link": "#",
-      "headline": "LIGUE 1 : ZERO VICTOIRE APRES 10 JOURNEES, LANTERNE ROUGE PASSAGE DU SENEGAL DEVANT LE CA DU FMI",
-      "verb": "ALERTE"
+      "headline": "Cissé Lô a livré une charge virulente contre la financements annoncés par le gouvernement,",
+      "verb": "CHARGE"
     },
     {
       "id": "13",
-      "title": "Le Mandat",
-      "date": "22/12/2026",
-      "image": "revuedepresse/revue_2026-12-22_13.webp",
+      "title": "Quotidien",
+      "date": "23/12/2026",
+      "image": "revuedepresse/revue_2026-12-23_13.webp",
       "link": "#",
-      "headline": "DÉCHÉANCE DE SON MANDAT DE DÉPUTÉ APRES SA DÉMISSION DE LA COORDINATION",
+      "headline": "ABSENCE D'IDENTIFICATION, VIOLENCES, HARCÈLEMENT SEXUEL ET EXHIBITION SEXUELLE RETARD DU CODE DE L'ENFANT P V UN TAXIMAN E…",
       "verb": "ALERTE"
     },
     {
       "id": "14",
-      "title": "Quotidien",
-      "date": "22/12/2026",
-      "image": "revuedepresse/revue_2026-12-22_14.webp",
+      "title": "EnQuête",
+      "date": "23/12/2026",
+      "image": "revuedepresse/revue_2026-12-23_14.webp",
       "link": "#",
-      "headline": "* Un accord de 2, 1 milliards de dollars acté ce lundi DS HERO AE ÿ",
+      "headline": "DUEL PARLEMENT - GOUVERNEMENT, LFI - LFR, DISSOLUTION ASSEMBLÉE NATIONALE, DÉCAISSEMENT FMI, VIE DU PARTI KIIRAAY, LOCALES",
       "verb": "ALERTE"
     },
     {
       "id": "15",
       "title": "Quotidien",
-      "date": "22/12/2026",
-      "image": "revuedepresse/revue_2026-12-22_15.webp",
+      "date": "23/12/2026",
+      "image": "revuedepresse/revue_2026-12-23_15.webp",
       "link": "#",
-      "headline": "Dion 2 défie les rois, Balla = A",
-      "verb": "DÉFIE"
+      "headline": "PLUIZ 25 MAIL LJARDS SUR LE 3SN: ] DE VAS QUIL LIAROS DU F",
+      "verb": "ALERTE"
     },
     {
       "id": "16",
       "title": "Quotidien",
-      "date": "22/12/2026",
-      "image": "revuedepresse/revue_2026-12-22_16.webp",
+      "date": "23/12/2026",
+      "image": "revuedepresse/revue_2026-12-23_16.webp",
       "link": "#",
-      "headline": "FM: LE SÉNÉGAL SÉCURISÉ ) ! UÉUVIIIUE > 2 15",
+      "headline": "@ L'’Afp : dla crédibilité financière de l’État doit se traduire par",
       "verb": "ALERTE"
     },
     {
       "id": "17",
-      "title": "Quotidien",
-      "date": "22/12/2026",
-      "image": "revuedepresse/revue_2026-12-22_17.webp",
+      "title": "Grand Panel",
+      "date": "23/12/2026",
+      "image": "revuedepresse/revue_2026-12-23_17.webp",
       "link": "#",
-      "headline": "ENTESTANT LE POUVOIR PROTECTEUR PROGRAMME DE 2,2 MILLIAROS DE DOLLARS AVEC LE SÉNÉGAL MODIFICATION DU CODE DE PROCÉDURE PÉ…",
+      "headline": "GRAND CONSEIL CITOYEN 2026 ACCORD AVEC FMI",
       "verb": "ALERTE"
     },
     {
       "id": "18",
-      "title": "Grand Panel",
-      "date": "22/12/2026",
-      "image": "revuedepresse/revue_2026-12-22_18.webp",
+      "title": "Quotidien",
+      "date": "23/12/2026",
+      "image": "revuedepresse/revue_2026-12-23_18.webp",
       "link": "#",
-      "headline": "FINANCEMENT DU FMI D’UN ACCORD DÉCISIF",
-      "verb": "ALERTE"
+      "headline": "1 Ousmane Sonko exige la publication des conditionnalités.",
+      "verb": "EXIGE"
     },
     {
       "id": "19",
-      "title": "Quotidien",
-      "date": "22/12/2026",
-      "image": "revuedepresse/revue_2026-12-22_19.webp",
+      "title": "EnQuête",
+      "date": "23/12/2026",
+      "image": "revuedepresse/revue_2026-12-23_19.webp",
       "link": "#",
-      "headline": "; = con ‘ ui. EE,",
+      "headline": "‘- FACILITÉ DE CRÉDIT ÉLARGI",
       "verb": "ALERTE"
     },
     {
       "id": "20",
-      "title": "L'As",
-      "date": "22/12/2026",
-      "image": "revuedepresse/revue_2026-12-22_20.webp",
+      "title": "Quotidien",
+      "date": "23/12/2026",
+      "image": "revuedepresse/revue_2026-12-23_20.webp",
       "link": "#",
-      "headline": "= ‘. ILLICITE ET NÉCESSITÉ DE FAIRE PLAINTE DE CHEIKH",
+      "headline": "Name ar +5 36 mois dans le cadre de la Facilité de crédit étendue (ECF) pour le Sénégal d'un mon-",
       "verb": "ALERTE"
     },
     {
       "id": "21",
-      "title": "Quotidien",
-      "date": "22/12/2026",
-      "image": "revuedepresse/revue_2026-12-22_21.webp",
+      "title": "L'Indépendant",
+      "date": "23/12/2026",
+      "image": "revuedepresse/revue_2026-12-23_21.webp",
       "link": "#",
-      "headline": "FERMETURE DU PONT AÉRIEN ENTRE LE MAROC ET LE SÉNÉGAL",
-      "verb": "ALERTE"
+      "headline": "À nomique du Sénégal et rejette",
+      "verb": "REJETTE"
     },
     {
       "id": "22",
-      "title": "Quotidien",
-      "date": "22/12/2026",
-      "image": "revuedepresse/revue_2026-12-22_22.webp",
+      "title": "L'As",
+      "date": "23/12/2026",
+      "image": "revuedepresse/revue_2026-12-23_22.webp",
       "link": "#",
-      "headline": "l'émigré de y ans soupçonnait sa femme de relations après une collision nocturne",
+      "headline": "POCHE ET ACCORDE AU SÉNÉGAL 400 MIL- PATRON DE PASTEF SUITE À L'ACCORD SIGNÉ AVECLE FMI, } PROTECTION DELENFANCE",
       "verb": "ALERTE"
     },
     {
       "id": "23",
-      "title": "L'As",
-      "date": "22/12/2026",
-      "image": "revuedepresse/revue_2026-12-22_23.webp",
+      "title": "Quotidien",
+      "date": "23/12/2026",
+      "image": "revuedepresse/revue_2026-12-23_23.webp",
       "link": "#",
-      "headline": "NOUVELLE RESPONSABILITÉ - JAMM JI (NRJ) AMADOU BADIT PRENDRE ACTE DE LADÉMIS-",
+      "headline": "AGENDA NATIONAL DE TRANSFORMATION SAS",
       "verb": "ALERTE"
     },
     {
       "id": "24",
-      "title": "Quotidien",
-      "date": "22/12/2026",
-      "image": "revuedepresse/revue_2026-12-22_24.webp",
+      "title": "L'As",
+      "date": "23/12/2026",
+      "image": "revuedepresse/revue_2026-12-23_24.webp",
       "link": "#",
-      "headline": "Le Point infos Prix 100fTÉL : +221777102763 / N°1107/ DU MARDI 22 DECEMBRE 2026 atteint la barre symbolique des 150",
-      "verb": "ALERTE"
+      "headline": "à Sonko et accable le constat du Fonds rejoint les alertes lancées",
+      "verb": "ACCABLE"
     },
     {
       "id": "25",
-      "title": "Stade",
-      "date": "22/12/2026",
-      "image": "revuedepresse/revue_2026-12-22_25.webp",
+      "title": "Quotidien",
+      "date": "23/12/2026",
+      "image": "revuedepresse/revue_2026-12-23_25.webp",
       "link": "#",
-      "headline": "PREMIER LEAGUE : CHELSEA - ASTON VILLA 0-2 =,",
+      "headline": "la presse ce mardi, un financement de 2,1 milliards de dollars. Je dis bien 1 223 milliards",
       "verb": "ALERTE"
     },
     {
       "id": "26",
       "title": "Quotidien",
-      "date": "22/12/2026",
-      "image": "revuedepresse/revue_2026-12-22_26.webp",
+      "date": "23/12/2026",
+      "image": "revuedepresse/revue_2026-12-23_26.webp",
       "link": "#"
     },
     {
       "id": "27",
       "title": "Quotidien",
-      "date": "22/12/2026",
-      "image": "revuedepresse/revue_2026-12-22_27.webp",
+      "date": "23/12/2026",
+      "image": "revuedepresse/revue_2026-12-23_27.webp",
       "link": "#"
     },
     {
       "id": "28",
       "title": "Quotidien",
-      "date": "22/12/2026",
-      "image": "revuedepresse/revue_2026-12-22_28.webp",
+      "date": "23/12/2026",
+      "image": "revuedepresse/revue_2026-12-23_28.webp",
       "link": "#"
     },
     {
       "id": "29",
       "title": "Quotidien",
-      "date": "22/12/2026",
-      "image": "revuedepresse/revue_2026-12-22_29.webp",
+      "date": "23/12/2026",
+      "image": "revuedepresse/revue_2026-12-23_29.webp",
       "link": "#"
     },
     {
       "id": "30",
       "title": "Quotidien",
-      "date": "22/12/2026",
-      "image": "revuedepresse/revue_2026-12-22_30.webp",
+      "date": "23/12/2026",
+      "image": "revuedepresse/revue_2026-12-23_30.webp",
       "link": "#"
     },
     {
       "id": "31",
       "title": "Quotidien",
-      "date": "22/12/2026",
-      "image": "revuedepresse/revue_2026-12-22_31.webp",
+      "date": "23/12/2026",
+      "image": "revuedepresse/revue_2026-12-23_31.webp",
       "link": "#"
     },
     {
       "id": "32",
       "title": "Quotidien",
-      "date": "22/12/2026",
-      "image": "revuedepresse/revue_2026-12-22_32.webp",
+      "date": "23/12/2026",
+      "image": "revuedepresse/revue_2026-12-23_32.webp",
       "link": "#"
     },
     {
       "id": "33",
       "title": "Quotidien",
-      "date": "22/12/2026",
-      "image": "revuedepresse/revue_2026-12-22_33.webp",
+      "date": "23/12/2026",
+      "image": "revuedepresse/revue_2026-12-23_33.webp",
       "link": "#"
     },
     {
       "id": "34",
       "title": "Quotidien",
-      "date": "22/12/2026",
-      "image": "revuedepresse/revue_2026-12-22_34.webp",
+      "date": "23/12/2026",
+      "image": "revuedepresse/revue_2026-12-23_34.webp",
       "link": "#"
     },
     {
       "id": "35",
       "title": "Quotidien",
-      "date": "22/12/2026",
-      "image": "revuedepresse/revue_2026-12-22_35.webp",
+      "date": "23/12/2026",
+      "image": "revuedepresse/revue_2026-12-23_35.webp",
       "link": "#"
     },
     {
       "id": "36",
       "title": "Quotidien",
-      "date": "22/12/2026",
-      "image": "revuedepresse/revue_2026-12-22_36.webp",
+      "date": "23/12/2026",
+      "image": "revuedepresse/revue_2026-12-23_36.webp",
       "link": "#"
     },
     {
       "id": "37",
       "title": "Quotidien",
-      "date": "22/12/2026",
-      "image": "revuedepresse/revue_2026-12-22_37.webp",
+      "date": "23/12/2026",
+      "image": "revuedepresse/revue_2026-12-23_37.webp",
       "link": "#"
     },
     {
       "id": "38",
       "title": "Quotidien",
-      "date": "22/12/2026",
-      "image": "revuedepresse/revue_2026-12-22_38.webp",
+      "date": "23/12/2026",
+      "image": "revuedepresse/revue_2026-12-23_38.webp",
       "link": "#"
     },
     {
       "id": "39",
       "title": "Quotidien",
-      "date": "22/12/2026",
-      "image": "revuedepresse/revue_2026-12-22_39.webp",
+      "date": "23/12/2026",
+      "image": "revuedepresse/revue_2026-12-23_39.webp",
       "link": "#"
     },
     {
       "id": "40",
       "title": "Quotidien",
-      "date": "22/12/2026",
-      "image": "revuedepresse/revue_2026-12-22_40.webp",
+      "date": "23/12/2026",
+      "image": "revuedepresse/revue_2026-12-23_40.webp",
       "link": "#"
     },
     {
       "id": "41",
       "title": "Quotidien",
-      "date": "22/12/2026",
-      "image": "revuedepresse/revue_2026-12-22_41.webp",
+      "date": "23/12/2026",
+      "image": "revuedepresse/revue_2026-12-23_41.webp",
       "link": "#"
     },
     {
       "id": "42",
       "title": "Quotidien",
-      "date": "22/12/2026",
-      "image": "revuedepresse/revue_2026-12-22_42.webp",
+      "date": "23/12/2026",
+      "image": "revuedepresse/revue_2026-12-23_42.webp",
       "link": "#"
     },
     {
       "id": "43",
       "title": "Quotidien",
-      "date": "22/12/2026",
-      "image": "revuedepresse/revue_2026-12-22_43.webp",
+      "date": "23/12/2026",
+      "image": "revuedepresse/revue_2026-12-23_43.webp",
+      "link": "#"
+    },
+    {
+      "id": "44",
+      "title": "Quotidien",
+      "date": "23/12/2026",
+      "image": "revuedepresse/revue_2026-12-23_44.webp",
+      "link": "#"
+    },
+    {
+      "id": "45",
+      "title": "Le Populaire",
+      "date": "23/12/2026",
+      "image": "revuedepresse/revue_2026-12-23_45.webp",
       "link": "#"
     }
   ],
-  "last_ocr_update": "2026-12-22T08:03:24.616Z"
+  "last_ocr_update": "2026-12-23T07:58:01.417Z"
 }
