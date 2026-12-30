@@ -1,6 +1,21 @@
 {
-  "last_updated": "2026-12-30T13:22:06.221Z",
+  "last_updated": "2026-12-30T13:25:15.232Z",
   "news": [
+    {
+      "id": "11799",
+      "title": "Météo : L’Anacim annonce une baisse des températures et des pluies fines hors saison du 2 au 6 janvier 2027",
+      "excerpt": "Le Sénégal devrait connaître un début d’année 2027 marqué par une baisse sensible des températures et des pluies fines inhabituelles en cette période de l’année.",
+      "content": "Le Sénégal devrait connaître un début d’année 2027 marqué par une baisse sensible des températures et des pluies fines inhabituelles en cette période de l’année.",
+      "date": "30/12/2026",
+      "source": "Seneweb",
+      "link": "https://www.seneweb.com/fr/news/M%C3%A9t%C3%A9o/meteo-lanacim-annonce-une-baisse-des-temperatures-et-des-pluies-fines-hors-saison-du-2-au-6-janvier-2027_n_999007815.html",
+      "category": "Politique",
+      "author": "Collecte automatique ProjetBI",
+      "image": "",
+      "image_url": "",
+      "promise_id": null,
+      "created_at": "2026-12-30T13:21:11.000Z"
+    },
     {
       "id": "11694",
       "title": "Mondial U17 : « Il y a eu les 50 000 FCFA », de surprenantes révélations sur les primes des Lionceaux",
