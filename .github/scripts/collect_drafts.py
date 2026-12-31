@@ -377,13 +377,28 @@ def fetch_facebook_posts() -> list:
 # ─────────────────────────────────────────────
 # ANALYSE — Claude API
 # ─────────────────────────────────────────────
+NOISE_RE = re.compile(
+    r"\b(can\s*20\d\d|fifa|ligue des champions|premier league|mercato|buteur|combat de lutte|"
+    r"reug reug|modou lo|balla gaye|ndiaga seck|ebats sexuels|test du vih|actes? contre nature|"
+    r"avortements clandestins|meurtre|assassinat|corps sans vie|accident mortel|revue de presse|"
+    r"titres des journaux|round-up|dakar court|hajj\s+20\d\d)\b",
+    re.IGNORECASE,
+)
+
+
+def is_noise_title(title: str) -> bool:
+    return bool(NOISE_RE.search(title or ""))
+
+
 def analyse_sans_claude(articles: list) -> list:
-    """Fallback : convertit les articles bruts en brouillons sans appel API."""
+    """Fallback : convertit les articles pertinents en brouillons sans appel API."""
     drafts = []
     today  = datetime.now().strftime("%Y-%m-%d")
-    for a in articles[:30]:
+    for a in articles:
+        if len(drafts) >= 30:
+            break
         title = a.get("title", "").strip()
-        if not title or len(title) < 15:
+        if not title or len(title) < 15 or is_noise_title(title):
             continue
         drafts.append({
             "type":        "news",
@@ -397,7 +412,7 @@ def analyse_sans_claude(articles: list) -> list:
             "confidence":  0.60,
             "keywords":    [],
         })
-    print(f"  Fallback (sans Claude) → {len(drafts)} brouillons")
+    print(f"  Fallback (sans Claude) → {len(drafts)} brouillons filtrés")
     return drafts
 
 
@@ -411,15 +426,18 @@ def analyse_with_claude(articles: list, promises: list) -> list:
 
     client = anthropic.Anthropic(api_key=ANTHROPIC_API_KEY)
 
-    # Résumé compact des promesses (max 60 pour le contexte)
-    promises_compact = [
-        {"id": p.get("id"), "engagement": p.get("engagement", "")[:120], "domaine": p.get("domaine", "")}
-        for p in promises[:60]
+    # Liste compacte de TOUTES les 300 promesses (une ligne par promesse pour tenir dans le contexte)
+    promises_compact_lines = [
+        f"{p.get('id')} | {p.get('domaine', '')} | {p.get('status', '')} | {p.get('engagement', '')[:110]}"
+        for p in promises
     ]
+    promises_compact_text = "\n".join(promises_compact_lines)
 
-    # Dédupliquer et limiter les articles
+    # Dédupliquer, filtrer le bruit manifeste et limiter les articles
     seen_titles, unique_articles = set(), []
     for a in articles:
+        if is_noise_title(a.get("title", "")):
+            continue
         key = a["title"][:80].lower()
         if key not in seen_titles:
             seen_titles.add(key)
@@ -428,27 +446,26 @@ def analyse_with_claude(articles: list, promises: list) -> list:
 
     today_str = datetime.now().strftime("%Y-%m-%d")
 
-    prompt = f"""Tu es un assistant de suivi politique sénégalais pour ProjetBI.
+    prompt = f"""Tu es un assistant de suivi politique sénégalais rigoureux pour ProjetBI.
 
 Date du jour : {today_str}
 
-PROMESSES SUIVIES (extrait) :
-{json.dumps(promises_compact, ensure_ascii=False, indent=2)}
+LISTE COMPLÈTE DES {len(promises)} PROMESSES SUIVIES (id | domaine | statut | engagement) :
+{promises_compact_text}
 
 ARTICLES COLLECTÉS :
 {json.dumps(articles_to_send, ensure_ascii=False, indent=2)}
 
 TÂCHE :
-Pour chaque article pertinent (lié à une promesse présidentielle ou à une action gouvernementale notable), génère un brouillon structuré.
+Pour chaque article pertinent (lié à une promesse présidentielle précise ou à un acte gouvernemental/législatif concret), génère un brouillon structuré.
 
-RÈGLES :
-- Ne génère un brouillon QUE si l'article est clairement lié au suivi des promesses ou à une action gouvernementale concrète
-- Ignore les articles purement politiques sans lien avec les engagements
-- Si l'article est lié à une promesse spécifique, fournis le promise_id correspondant
-- Si c'est une actualité générale (non liée à une promesse précise), utilise promise_id = null et type = "news"
-- confidence : 0.0 à 1.0 selon la certitude du lien avec une promesse (ou 0.7 pour une actualité gouvernementale pertinente)
-- Ne génère que les brouillons avec confidence >= 0.60
-- description : 2-3 phrases factuelles, sans jugement politique
+RÈGLES STRICTES :
+- Ne génère un brouillon QUE si l'article porte sur un fait concret, vérifiable, lié à une promesse ou à l'action publique sénégalaise
+- Ignore totalement les faits divers, le sport, les polémiques partisanes sans acte concret, les revues de presse génériques et l'actualité purement étrangère
+- N'associe un promise_id QUE si le lien avec cet engagement précis est indiscutable (sinon promise_id = null et type = "news")
+- Ne renvoie JAMAIS un promise_id inexistant : utilise uniquement un id exact de la liste ci-dessus
+- confidence : 0.0 à 1.0 (ne génère que les brouillons avec confidence >= 0.70 ; >= 0.85 uniquement si acte officiel confirmé)
+- description : 2-3 phrases strictement factuelles, neutres et sourcées, sans jugement politique
 
 Réponds UNIQUEMENT avec un JSON valide, sans texte avant ni après :
 {{
@@ -480,8 +497,17 @@ Réponds UNIQUEMENT avec un JSON valide, sans texte avant ni après :
         if m:
             raw = m.group(1)
         result = json.loads(raw)
-        drafts = result.get("drafts", [])
-        print(f"  Claude → {len(drafts)} brouillons générés")
+        valid_ids = {p.get("id") for p in promises if p.get("id")}
+        drafts = []
+        for d in result.get("drafts", []):
+            pid = d.get("promise_id")
+            if pid and pid not in valid_ids:
+                d["promise_id"] = None
+                if d.get("type") == "promise_update":
+                    d["type"] = "news"
+            if (d.get("confidence") or 0) >= 0.70:
+                drafts.append(d)
+        print(f"  Claude → {len(drafts)} brouillons validés")
         return drafts
     except json.JSONDecodeError as e:
         print(f"  [Claude] JSON invalide : {e}")

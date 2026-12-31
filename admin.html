@@ -911,6 +911,7 @@ textarea.form-control{resize:vertical;min-height:90px}
           <option value="encours">🔄 En cours</option>
           <option value="non-lance">⏳ Non lancé</option>
           <option value="retard">⚠️ En retard</option>
+          <option value="_no_proof">🚨 Sans preuve (en cours / réalisé)</option>
         </select>
         <select class="filter-select" id="promiseDomain" onchange="filterPromises()">
           <option value="">Tous les domaines</option>
@@ -3499,7 +3500,7 @@ function renderDashboard() {
   document.getElementById('activityFeed').innerHTML = allUpdates.slice(0,6).map(u =>
     `<div style="display:flex;gap:.75rem;padding:.6rem 0;border-bottom:1px solid var(--border)">
        <div style="font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--text3);min-width:90px;padding-top:.15rem">${u.date||'—'}</div>
-       <div style="font-size:.82rem"><span style="color:var(--green)">●</span> <strong style="color:var(--text2)">${u.promise?.substring(0,50)||'—'}…</strong><br><span style="color:var(--text3)">${u.description||u.source||''}</span></div>
+       <div style="font-size:.82rem"><span style="color:var(--green)">●</span> <strong style="color:var(--text2)">${escH(u.promise?.substring(0,50)||'—')}…</strong><br><span style="color:var(--text3)">${escH((u.text||u.description||u.source||'').substring(0,150))}</span></div>
      </div>`
   ).join('') || '<p style="color:var(--text3);font-size:.83rem;text-align:center;padding:1rem">Aucune activité récente</p>';
 }
@@ -3531,8 +3532,12 @@ function filterPromises() {
   const st = document.getElementById('promiseStatus').value;
   const dm = document.getElementById('promiseDomain').value;
   filteredPromises = DB.promises.filter(p => {
-    const matchQ = !q || p.engagement.toLowerCase().includes(q) || p.domaine.toLowerCase().includes(q);
-    const matchS = !st || p.status === st;
+    const matchQ = !q || p.engagement.toLowerCase().includes(q) || p.domaine.toLowerCase().includes(q) || String(p.id||'').toLowerCase().includes(q);
+    const matchS = !st
+      ? true
+      : st === '_no_proof'
+        ? ((p.status === 'encours' || p.status === 'realise') && !(p.mises_a_jour && p.mises_a_jour.length > 0))
+        : p.status === st;
     const matchD = !dm || p.domaine === dm;
     return matchQ && matchS && matchD;
   });
@@ -3561,7 +3566,7 @@ function renderPromiseTable() {
       <td style="max-width:320px"><div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:320px" title="${escH(p.engagement)}">${escH(p.engagement.substring(0,75))}${p.engagement.length>75?'…':''}</div></td>
       <td>${statusBadge(p.status)}</td>
       <td><span style="color:var(--text3);font-size:.78rem">${p.delai||'—'}</span></td>
-      <td><span style="font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--text3)">${(p.mises_a_jour||[]).length}</span></td>
+      <td><span style="font-family:'JetBrains Mono',monospace;font-size:.72rem;color:${((p.status==='encours'||p.status==='realise')&&!(p.mises_a_jour||[]).length)?'var(--red,#ef4444)':'var(--text3)'}">${(p.mises_a_jour||[]).length}${((p.status==='encours'||p.status==='realise')&&!(p.mises_a_jour||[]).length)?' ⚠️':''}</span></td>
       <td>
         <button class="btn btn-outline btn-xs" onclick="editPromise('${escId(p.id)}')"><i class="fas fa-pen"></i></button>
         <button class="btn btn-danger btn-xs" onclick="deletePromise('${escId(p.id)}')"><i class="fas fa-trash"></i></button>
@@ -3611,16 +3616,33 @@ function openPromiseModal() {
   openModal('promiseModal');
 }
 
+function _normalizePromiseUpdateItem(u) {
+  const txt = String(u.text || u.description || '').replace(/\s*\[cite\s*:[^\]]*\]/gi, '').trim();
+  const src = String(u.source || '').trim();
+  return {
+    date: String(u.date || '').trim(),
+    text: txt,
+    description: txt,
+    source: src
+  };
+}
+
 function renderUpdatesList(updates) {
-  document.getElementById('updatesCount').textContent = `(${updates.length})`;
-  document.getElementById('updatesList').innerHTML = updates.map((u,i) => `
+  const sorted = [...(updates || [])]
+    .map(_normalizePromiseUpdateItem)
+    .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+  document.getElementById('updatesCount').textContent = `(${sorted.length})`;
+  document.getElementById('updatesList').innerHTML = sorted.map((u,i) => `
     <div class="update-item">
-      <div class="update-date">${u.date||'—'}</div>
-      <div class="update-text">${escH(u.description||u.source||'')}</div>
+      <div class="update-date">${escH(u.date||'—')}</div>
+      <div class="update-text">
+        <div>${escH(u.text||u.description||'')}</div>
+        ${u.source ? `<div style="font-size:.72rem;color:var(--text3);margin-top:.2rem"><i class="fas fa-link"></i> ${escH(u.source)}</div>` : ''}
+      </div>
       <button class="del-btn" onclick="removeUpdate(${i})" title="Supprimer"><i class="fas fa-times"></i></button>
     </div>
   `).join('') || '<p style="color:var(--text3);font-size:.8rem;text-align:center;padding:.5rem">Aucune mise à jour</p>';
-  window._tempUpdates = [...updates];
+  window._tempUpdates = sorted;
 }
 
 function addUpdate() { document.getElementById('newUpdateForm').style.display='block'; }
@@ -3700,16 +3722,26 @@ function createNewsFromUpdate(promise, update) {
 }
 
 function saveUpdate() {
-  const date = document.getElementById('newUpdateDate').value;
-  const source = document.getElementById('newUpdateSource').value;
+  const date = (document.getElementById('newUpdateDate').value || '').trim() || new Date().toISOString().split('T')[0];
+  const source = (document.getElementById('newUpdateSource').value || '').trim();
   const desc = document.getElementById('newUpdateDesc').value.trim();
-  if (!desc) { toast('Ajoutez une description', 'error'); return; }
+  if (!desc) { toast('Ajoutez une description factuelle', 'error'); return; }
 
-  const update = { date, source, description: desc };
-  window._tempUpdates.push(update);
+  const update = { date, text: desc, description: desc, source };
+  const exists = (window._tempUpdates || []).some(u =>
+    u.date === date && (u.text || u.description || '').slice(0, 60).toLowerCase() === desc.slice(0, 60).toLowerCase()
+  );
+  if (exists) { toast('Cette mise à jour existe déjà pour cette date', 'info'); return; }
+
+  window._tempUpdates.unshift(update);
 
   if (!window._newUpdates) window._newUpdates = [];
   window._newUpdates.push(update);
+
+  const stEl = document.getElementById('editStatus');
+  if (stEl && stEl.value === 'non-lance') {
+    stEl.value = 'encours';
+  }
 
   renderUpdatesList(window._tempUpdates);
   document.getElementById('newUpdateForm').style.display = 'none';
@@ -3717,7 +3749,7 @@ function saveUpdate() {
   document.getElementById('newUpdateSource').value = '';
   document.getElementById('newUpdateDesc').value = '';
 
-  toast('Mise à jour ajoutée — sera convertie en actualité à l\'enregistrement', 'info');
+  toast('Mise à jour ajoutée (format synchronisé) — sera convertie en actualité à l\'enregistrement', 'info');
 }
 
 function savePromise() {
@@ -3728,7 +3760,7 @@ function savePromise() {
     engagement:   document.getElementById('editEngagement').value,
     resultat:     document.getElementById('editResultat').value,
     delai:        document.getElementById('editDelai').value,
-    mises_a_jour: window._tempUpdates || [],
+    mises_a_jour: (window._tempUpdates || []).map(_normalizePromiseUpdateItem).sort((a, b) => String(b.date || '').localeCompare(String(a.date || ''))),
   };
   if (!data.engagement.trim()) { toast('L\'engagement est requis', 'error'); return; }
 
@@ -8027,10 +8059,10 @@ function studioOnPickPromise(promiseId) {
   setVal('stEngDeadline', p.delai || 'Horizon Mandat (2024-2029)');
   setVal('stEngResultat', p.resultat || 'Transformation structurelle et impact citoyen');
 
-  const updates = p.mises_a_jour || [];
+  const updates = [...(p.mises_a_jour || [])].sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
   if (updates.length > 0) {
-    const last = updates[updates.length - 1];
-    setVal('stEngUpdate', `[${last.date || 'Étape'}] ${last.description || last.source || 'Mise en œuvre initiée'}`);
+    const last = updates[0];
+    setVal('stEngUpdate', `[${last.date || 'Étape'}] ${last.text || last.description || last.source || 'Mise en œuvre initiée'}`);
   } else {
     setVal('stEngUpdate', 'Suivi actif en cours par les commissions ministérielles et citoyennes.');
   }
@@ -12042,14 +12074,29 @@ function validateDraft(id) {
     const p = DB.promises.find(x => x.id === d.promise_id);
     if (p) {
       p.mises_a_jour = p.mises_a_jour || [];
-      const cleanDesc = cleanNewsExcerpt(d.description || d.title, d.title, d.source);
-      p.mises_a_jour.unshift({
-        date:        d.date || new Date().toISOString().split('T')[0],
-        description: cleanDesc || d.title,
-        source:      d.source_url || d.source || 'ProjetBI collecte auto',
-      });
+      const cleanDesc = (cleanNewsExcerpt(d.description || d.title, d.title, d.source) || d.title || '').trim();
+      const updDate = d.date || new Date().toISOString().split('T')[0];
+      const updSource = d.source ? (d.source_url ? `${d.source} (${updDate})` : d.source) : (d.source_url || 'ProjetBI collecte auto');
+      const dup = p.mises_a_jour.some(u =>
+        u.date === updDate && (u.text || u.description || '').slice(0, 55).toLowerCase() === cleanDesc.slice(0, 55).toLowerCase()
+      );
+      if (!dup) {
+        p.mises_a_jour.unshift({
+          date:        updDate,
+          text:        cleanDesc,
+          description: cleanDesc,
+          source:      updSource,
+        });
+        p.mises_a_jour.sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+      }
+      let promotedNote = '';
+      if (p.status === 'non-lance') {
+        p.status = 'encours';
+        promotedNote = ' (statut passé à En cours)';
+      }
       _pendingPublish.promises = true;
-      toast(`✅ Mise à jour ajoutée à : « ${p.engagement.substring(0, 50)}… »`, 'success');
+      renderPromiseTable();
+      toast(`✅ Mise à jour ajoutée à : « ${p.engagement.substring(0, 50)}… »${promotedNote}`, 'success');
     } else {
       _convertDraftToNews(d);
       _pendingPublish.news = true;
@@ -13394,15 +13441,22 @@ function buildGeneratedPost() {
     const domain = item ? (item.domaine || 'Gouvernance') : 'Projet';
     const num = item && item.id ? item.id.replace('promise_', '#') : '';
     const statusMap = {
+      'realise': 'RÉALISÉ ✅',
       'done': 'RÉALISÉ ✅',
-      'in_progress': 'EN COURS ⏳',
+      'encours': 'EN COURS 🔄',
+      'in_progress': 'EN COURS 🔄',
       'retard': 'EN VIGILANCE / RETARD ⚠️',
-      'non-lance': 'PLANIFIÉ / NON LANCÉ ⚪'
+      'non-lance': 'PLANIFIÉ / NON LANCÉ ⏳'
     };
     const stLabel = item ? (statusMap[item.status] || 'SUIVI CITOYEN') : 'SUIVI';
     const delai = item && item.delai ? `\n📅 Échéance prévue : ${item.delai}` : '';
-    const lastUpdate = (item && item.mises_a_jour && item.mises_a_jour.length)
-      ? `\n\n📌 Point d'étape officiel (${item.mises_a_jour[item.mises_a_jour.length - 1].date}) : "${item.mises_a_jour[item.mises_a_jour.length - 1].text.slice(0, 130)}..."`
+    const sortedMaj = (item && item.mises_a_jour && item.mises_a_jour.length)
+      ? [...item.mises_a_jour].sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')))
+      : [];
+    const latestMaj = sortedMaj[0];
+    const latestMajText = latestMaj ? String(latestMaj.text || latestMaj.description || '') : '';
+    const lastUpdate = (latestMaj && latestMajText)
+      ? `\n\n📌 Point d'étape officiel (${latestMaj.date || 'récent'}) : "${latestMajText.slice(0, 150)}${latestMajText.length > 150 ? '…' : ''}"`
       : '';
 
     if (tone === 'victory') {

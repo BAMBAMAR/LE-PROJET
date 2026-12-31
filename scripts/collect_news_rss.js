@@ -15,6 +15,11 @@
 const fs = require('fs');
 const path = require('path');
 const cheerio = require('cheerio');
+const {
+  buildPromiseIndex,
+  matchArticleToPromise,
+  classifyDomain
+} = require('./promise_matcher');
 
 const PROJECT_DIR = path.resolve(__dirname, '..');
 const NEWS_FILE = path.join(PROJECT_DIR, 'news.json');
@@ -91,17 +96,7 @@ const DOMAINES_RULES = [
 ];
 
 function classerDomaineProjetBI(titre, resume) {
-  const texte = `${titre || ''} ${resume || ''}`
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '');
-
-  for (const rule of DOMAINES_RULES) {
-    if (rule.regex.test(texte)) {
-      return rule.domaine;
-    }
-  }
-  return 'Politique';
+  return classifyDomain(titre, resume);
 }
 
 function nettoyerResumeTexte(htmlOuTexte) {
@@ -149,39 +144,19 @@ function nettoyerTitrePresse(titre) {
 }
 
 /**
- * Rapprochement automatique d'un article avec la liste des promesses
+ * Rapprochement automatique rigoureux d'un article avec la liste des promesses
+ * (délégué à scripts/promise_matcher.js : anti-bruit, TF-IDF + règles curées + cohérence de domaine)
  */
+let _cachedPromiseIndex = null;
+let _cachedPromisesRef = null;
+
 function chercherEngagementAssocie(titre, resume, promises) {
   if (!Array.isArray(promises) || promises.length === 0) return null;
-  const texte = `${titre || ''} ${resume || ''}`.toLowerCase();
-
-  let meilleurMatch = null;
-  let scoreMax = 0;
-
-  for (const p of promises) {
-    if (!p.engagement) continue;
-    const engLower = p.engagement.toLowerCase();
-
-    // Recherche de mots-clés spécifiques forts
-    const keywords = engLower
-      .replace(/[(),.':"«»]/g, ' ')
-      .split(/\s+/)
-      .filter(w => w.length >= 5 && !['faire', 'mettre', 'creer', 'assurer', 'porter', 'toutes', 'selon', 'entre', 'cadre', 'niveau', 'premier', 'ministre'].includes(w));
-
-    if (keywords.length === 0) continue;
-    let hits = 0;
-    for (const kw of keywords) {
-      if (texte.includes(kw)) hits++;
-    }
-
-    const score = hits / keywords.length;
-    if (hits >= 2 && score > scoreMax) {
-      scoreMax = score;
-      meilleurMatch = { id: p.id, engagement: p.engagement, domaine: p.domaine, score };
-    }
+  if (_cachedPromisesRef !== promises || !_cachedPromiseIndex) {
+    _cachedPromiseIndex = buildPromiseIndex(promises);
+    _cachedPromisesRef = promises;
   }
-
-  return meilleurMatch;
+  return matchArticleToPromise({ title: titre, excerpt: resume }, _cachedPromiseIndex, { minScore: 0.74 });
 }
 
 /**
@@ -366,9 +341,9 @@ async function collecterNews({ directToNews = false, limitPerSource = 15 } = {})
         source: item.source,
         source_url: item.link,
         date: `${annee}-${mois}-${jour}`,
-        domain: domaine,
-        confidence: promMatch ? 0.85 : 0.65,
-        keywords: [],
+        domain: promMatch ? promMatch.domaine : domaine,
+        confidence: promMatch ? promMatch.score : 0.60,
+        keywords: promMatch ? (promMatch.matchedTerms || []) : [],
         id: `draft_${Date.now()}_${Math.random().toString(36).substr(2, 5)}`,
         status: 'pending',
         created_at: new Date().toISOString()

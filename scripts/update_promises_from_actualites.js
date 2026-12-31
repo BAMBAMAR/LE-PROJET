@@ -1,471 +1,344 @@
 /**
- * update_promises_from_actualites.js
- * 
- * Met à jour les engagements (promises.json) en s'appuyant sur :
- * - Les actualités de ProjetBI (news.json & drafts.json)
- * - Les sites officiels : Présidence, Primature, Ministères (MESRI, Finances, Éducation, Justice, Pêche, etc.)
- * - Les sources d'information nationales : APS, Le Soleil, Seneweb, Le Quotidien, etc.
- * 
- * Met également à jour drafts.json en associant les brouillons d'actualité aux promesses correspondantes.
+ * scripts/update_promises_from_actualites.js
+ *
+ * Pipeline quotidien rigoureux, idempotent et non-destructif de suivi des engagements ProjetBI :
+ *  1. Normalise et contrôle l'intégrité de promises.json (zéro balise [cite:], synchronisation
+ *     text/description/source, tri chronologique décroissant, dédoublonnage, détection d'anomalies).
+ *     Ne modifie JAMAIS arbitrairement un statut vérifié.
+ *  2. Ré-évalue les brouillons en attente dans drafts.json via scripts/promise_matcher.js
+ *     (supprime les faux liens, relie avec haute confiance aux 300 engagements).
+ *  3. Scanne les actualités récentes (14 derniers jours) de sources fiables dans news.json
+ *     pour proposer des brouillons "promise_update" haute confiance (>= 0.78) à valider
+ *     dans l'interface d'administration (sans écraser automatiquement promises.json).
+ *  4. Option --clean-news-links : nettoie rétroactivement tous les faux promise_id dans news.json
+ *     (en préservant les articles is_promise_update créés manuellement).
+ *  5. Reconstruit automatiquement les pages engagements/*.html et sitemap.xml si promises.json change.
+ *  6. N'écrit les fichiers et ne commit dans Git QUE si un vrai changement de contenu a eu lieu
+ *     (zéro commit fantôme sur last_updated).
+ *
+ * Usage :
+ *   node scripts/update_promises_from_actualites.js [--no-git] [--dry-run] [--clean-news-links] [--rebuild-seo]
  */
+
+'use strict';
 
 const fs = require('fs');
 const path = require('path');
-const { execSync } = require('child_process');
+const crypto = require('crypto');
+const { execFileSync } = require('child_process');
 const { ensureCleanGitState, syncWithRemote } = require('./git_utils');
+const {
+  buildPromiseIndex,
+  matchArticleToPromise,
+  normalizePromiseUpdates,
+  auditPromisesIntegrity,
+  normalizeText
+} = require('./promise_matcher');
 
-const PROMISES_FILE = path.join(__dirname, '..', 'promises.json');
-const DRAFTS_FILE   = path.join(__dirname, '..', 'drafts.json');
-const NEWS_FILE     = path.join(__dirname, '..', 'news.json');
+const REPO_DIR      = path.resolve(__dirname, '..');
+const PROMISES_FILE = path.join(REPO_DIR, 'promises.json');
+const DRAFTS_FILE   = path.join(REPO_DIR, 'drafts.json');
+const NEWS_FILE     = path.join(REPO_DIR, 'news.json');
 
-const repoDir = path.join(__dirname, '..');
-ensureCleanGitState(repoDir);
+const args = new Set(process.argv.slice(2));
+const NO_GIT           = args.has('--no-git');
+const DRY_RUN          = args.has('--dry-run');
+const CLEAN_NEWS_LINKS = args.has('--clean-news-links');
+const REBUILD_SEO      = args.has('--rebuild-seo');
 
-console.log('Chargement des fichiers de données...');
-const promisesData = JSON.parse(fs.readFileSync(PROMISES_FILE, 'utf8'));
-const draftsData   = JSON.parse(fs.readFileSync(DRAFTS_FILE, 'utf8'));
-const newsData     = JSON.parse(fs.readFileSync(NEWS_FILE, 'utf8'));
+const MAX_DRAFTS = 200;
+const RECENT_DAYS_FOR_PROPOSALS = 14;
+const TRUSTED_SOURCES_RX = /\b(aps|le\s*soleil|pr[ée]sidence|primature|gouvernement|assembl[ée]e|minist[èe]re|le\s*quotidien|lequotidien|sud\s*quotidien|pressafrik|seneweb|dakaractu|rts|ofnac|cour\s+des\s+comptes)\b/i;
 
-console.log(`- Engagements actuels : ${promisesData.promises.length}`);
-console.log(`- Brouillons : ${draftsData.drafts ? draftsData.drafts.length : 0}`);
-console.log(`- Actualités ProjetBI : ${newsData.news ? newsData.news.length : 0}`);
+function parseDateToIso(str) {
+  if (!str) return null;
+  const s = String(str).trim();
+  const iso = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (iso) return `${iso[1]}-${iso[2]}-${iso[3]}`;
+  const fr = s.match(/^(\d{2})\/(\d{2})\/(\d{4})/);
+  if (fr) return `${fr[3]}-${fr[2]}-${fr[1]}`;
+  return null;
+}
 
-// Définition des enrichissements majeurs
-const updatesRegistry = [
-  // 1. Enseignement Supérieur : Contrôle et assainissement des universités privées
-  {
-    ids: ['promise_244'],
-    newStatus: 'encours',
-    update: {
-      date: '2026-10-02',
-      text: "Publication par le Ministère de l’Enseignement supérieur, de la Recherche et de l’Innovation (MESRI) d'une première liste officielle de 34 établissements privés d’enseignement supérieur non reconnus par l’État. Lancement d'une opération rigoureuse d'assainissement, de contrôle des autorisations d'ouverture et d'agréments des diplômes.",
-      source: 'MESRI / APS (02-10-2026)'
-    }
-  },
-  {
-    ids: ['promise_242'],
-    newStatus: 'encours',
-    update: {
-      date: '2026-09-15',
-      text: "Renforcement des directives opérationnelles de l'Autorité Nationale d'Assurance Qualité de l'Enseignement Supérieur (ANAQ-Sup) pour le contrôle périodique et l'accréditation obligatoire de tous les programmes d'études universitaires.",
-      source: 'MESRI / Conseil des Ministres'
-    }
-  },
+function stableContentSignature(obj, excludeKeys = ['last_updated']) {
+  const clone = {};
+  for (const k of Object.keys(obj)) {
+    if (!excludeKeys.includes(k)) clone[k] = obj[k];
+  }
+  return JSON.stringify(clone);
+}
 
-  // 2. Éducation : Rentrée scolaire, Abris provisoires et Daaras
-  {
-    ids: ['promise_64', 'promise_226'],
-    newStatus: 'encours',
-    update: {
-      date: '2026-10-02',
-      text: "Érigé parmi les cinq chantiers prioritaires de rentrée par le Président Bassirou Diomaye Faye : accélération du plan 'zéro abri provisoire' avec la mobilisation de programmes d'urgence pour le remplacement par des classes en dur et la réhabilitation des infrastructures scolaires.",
-      source: 'Présidence / Seneweb (02-10-2026)'
-    }
-  },
-  {
-    ids: ['promise_67', 'promise_231', 'promise_232', 'promise_68'],
-    newStatus: 'encours',
-    update: {
-      date: '2026-09-26',
-      text: "Conclusions du Conseil interministériel sur la préparation de la rentrée scolaire 2026 présidé par le Premier ministre : accélération de la cartographie nationale des Daaras, modernisation de l'offre éducative avec le PAMOD et validation des textes sur le statut des maîtres coraniques.",
-      source: 'Primature (26-09-2026)'
-    }
-  },
-  {
-    ids: ['promise_66', 'promise_225'],
-    newStatus: 'realise',
-    update: {
-      date: '2026-09-30',
-      text: "Conseil des ministres : le Chef de l'État valide le déploiement effectif des nouveaux enseignants issus des recrutements spéciaux et instruit le ministère de combler les derniers déficits dans les zones rurales isolées.",
-      source: 'Conseil des ministres (30-09-2026)'
-    }
-  },
+function makeDedupKey(url, title) {
+  const raw = `${url || ''}|${String(title || '').slice(0, 60)}`.toLowerCase().trim();
+  return crypto.createHash('md5').update(raw).digest('hex').slice(0, 16);
+}
 
-  // 3. Finances Publiques, Dette Cachée & Transparence
-  {
-    ids: ['promise_26', 'promise_141'],
-    newStatus: 'encours',
-    update: {
-      date: '2026-09-28',
-      text: "Restitution de l'audit approfondi des finances publiques par le Premier ministre et le Ministère des Finances, révélant les dettes et engagements non déclarés de l'ancien régime. Confirmation de la mise en place d'un Conseil indépendant des Finances publiques adossé à la Cour des Comptes pour certifier la trajectoire budgétaire.",
-      source: 'Primature / Cour des Comptes / APS'
-    }
-  },
-  {
-    ids: ['promise_29'],
-    newStatus: 'encours',
-    update: {
-      date: '2026-09-29',
-      text: "Dans le cadre de la nouvelle stratégie nationale de gestion de la dette et des négociations avec les bailleurs (FMI, Banque mondiale), engagement de la création d'un mécanisme dédié d'amortissement de la dette souveraine pour préserver la viabilité financière de l'État.",
-      source: 'Ministère des Finances et du Budget'
-    }
-  },
-  {
-    ids: ['promise_140', 'promise_129'],
-    newStatus: 'encours',
-    update: {
-      date: '2026-10-02',
-      text: "Avancées sur la rationalisation des dépenses publiques : encadrement strict de l'usage des fonds spéciaux (fonds secrets) porté à l'Assemblée nationale et poursuite de la suppression des structures consultatives budgétivores (HCCT et CESE).",
-      source: 'Assemblée nationale / Le Quotidien (02-10-2026)'
-    }
-  },
-  {
-    ids: ['promise_118', 'promise_119'],
-    newStatus: 'encours',
-    update: {
-      date: '2026-09-20',
-      text: "Extension du télépaiement et de la dématérialisation obligatoire des quittances et taxes au Trésor public, à la DGID et aux Douanes dans le cadre de la stratégie de lutte contre la déperdition des recettes et la fraude.",
-      source: 'Ministère des Finances / DGID'
-    }
-  },
+function main() {
+  console.log('==============================================================');
+  console.log('  PROJETBI — PIPELINE RIGOUREUX DE SUIVI DES ENGAGEMENTS');
+  console.log('==============================================================\n');
 
-  // 4. Planification & Vision Sénégal 2050 (Pôles régionaux)
-  {
-    ids: ['promise_150', 'promise_204'],
-    newStatus: 'encours',
-    update: {
-      date: '2026-09-18',
-      text: "Lancement officiel par le Président Bassirou Diomaye Faye et le Premier ministre de l'Agenda National de Transformation 'Vision Sénégal 2050', structuré autour de 8 pôles économiques régionaux pour assurer un développement territorial décentralisé et endogène.",
-      source: 'Présidence de la République / Primature'
-    }
-  },
-  {
-    ids: ['promise_69', 'promise_246'],
-    newStatus: 'encours',
-    update: {
-      date: '2026-09-18',
-      text: "Intégration dans la feuille de route de la Vision 2050 du projet de déploiement d'universités et instituts technologiques spécialisés dans chacun des 8 pôles régionaux de développement (agroalimentaire, mines, numérique, halieutique).",
-      source: 'Présidence / MESRI'
-    }
-  },
-  {
-    ids: ['promise_134'],
-    newStatus: 'encours',
-    update: {
-      date: '2026-09-22',
-      text: "Orientation de la politique industrielle et commerciale vers la substitution aux importations : mesures de soutien aux unités industrielles locales de textile, d'agroalimentaire et de pharmacie.",
-      source: 'Ministère de l’Industrie et du Commerce'
-    }
-  },
+  if (!NO_GIT && !DRY_RUN) {
+    ensureCleanGitState(REPO_DIR);
+  }
 
-  // 5. Pêche Maritime & Protection des Eaux Territoriales
-  {
-    ids: ['promise_40', 'promise_201', 'promise_202'],
-    newStatus: 'realise',
-    update: {
-      date: '2026-08-30',
-      text: "Mise à jour et publication continue par le Ministère des Pêches de la liste officielle des navires de pêche autorisés dans les eaux sénégalaises. Intensification de la surveillance conjointe contre le pillage halieutique et sanctuarisation de la zone côtière pour les artisans pêcheurs.",
-      source: 'Ministère des Pêches et de l’Économie maritime / APS'
-    }
-  },
+  const promisesData = JSON.parse(fs.readFileSync(PROMISES_FILE, 'utf8'));
+  const draftsData   = fs.existsSync(DRAFTS_FILE)
+    ? JSON.parse(fs.readFileSync(DRAFTS_FILE, 'utf8'))
+    : { drafts: [], last_updated: '' };
+  const newsData     = fs.existsSync(NEWS_FILE)
+    ? JSON.parse(fs.readFileSync(NEWS_FILE, 'utf8'))
+    : { news: [], last_updated: '' };
 
-  // 6. Ressources Naturelles : Pétrole, Gaz et Mines
-  {
-    ids: ['promise_78', 'promise_211'],
-    newStatus: 'realise',
-    update: {
-      date: '2026-09-12',
-      text: "Poursuite des travaux de la Commission multidisciplinaire d'examen et d'audit des contrats pétroliers, gaziers et miniers (champs de Sangomar et GTA, concessions minières de l'Est), avec pour objectif la maximisation des revenus fiscaux et le contrôle du contenu local.",
-      source: 'Présidence de la République'
-    }
-  },
+  const promises = promisesData.promises || [];
+  const drafts   = draftsData.drafts || [];
+  const news     = newsData.news || [];
 
-  // 7. Transports : Réseau ferroviaire & TER
-  {
-    ids: ['promise_80', 'promise_206'],
-    newStatus: 'encours',
-    update: {
-      date: '2026-09-29',
-      text: "Finalisation des tests techniques et préparation de la mise en service commercial du deuxième tronçon du Train Express Régional (TER) entre Diamniadio et l'Aéroport International Blaise Diagne (AIBD).",
-      source: 'Ministère des Transports terrestres / APS (29-09-2026)'
-    }
-  },
+  const beforePromisesSig = stableContentSignature(promisesData);
+  const beforeDraftsSig   = stableContentSignature(draftsData);
+  const beforeNewsSig     = stableContentSignature(newsData);
 
-  // 8. Justice, Humanisation carcérale et Droits Humains
-  {
-    ids: ['promise_10', 'promise_12'],
-    newStatus: 'encours',
-    update: {
-      date: '2026-09-23',
-      text: "Décret présidentiel accordant la grâce à 984 condamnés, dont 921 remises totales de peines, pour désengorger les établissements pénitentiaires et favoriser la réinsertion sociale dans le cadre de la politique d'humanisation des prisons.",
-      source: 'Présidence de la République / Senego (23-09-2026)'
-    }
-  },
-  {
-    ids: ['promise_5', 'promise_7', 'promise_102'],
-    newStatus: 'encours',
-    update: {
-      date: '2026-10-01',
-      text: "Finalisation par la commission de suivi des Assises de la Justice des avant-projets de lois réformant la détention provisoire, instaurant le Juge des Libertés et supprimant les retours systématiques de parquet.",
-      source: 'Ministère de la Justice / Concertations nationales'
-    }
-  },
-  {
-    ids: ['promise_101'],
-    newStatus: 'encours',
-    update: {
-      date: '2026-10-03',
-      text: "Ouverture d'informations judiciaires par le parquet pour élucider les violences de 2021-2024, affirmant le principe de justice pour les victimes et amorçant la révision des dispositions répressives du code pénal.",
-      source: 'Parquet de Dakar / APS (03-10-2026)'
-    }
-  },
+  console.log(`- Engagements chargés : ${promises.length}`);
+  console.log(`- Brouillons chargés  : ${drafts.length}`);
+  console.log(`- Actualités chargées : ${news.length}\n`);
 
-  // 9. Élevage, Santé Animale et Sécurité Sanitaire
-  {
-    ids: ['promise_44', 'promise_194', 'promise_46'],
-    newStatus: 'encours',
-    update: {
-      date: '2026-09-29',
-      text: "Annonce de la réception imminente du laboratoire moderne de contrôle et d'analyses vétérinaires de Saint-Louis par le Ministère de l'Élevage, renforçant la sécurité sanitaire des aliments d'origine animale et la prophylaxie du bétail.",
-      source: 'Ministère de l’Élevage / APS (29-09-2026)'
-    }
-  },
-  {
-    ids: ['promise_196'],
-    newStatus: 'encours',
-    update: {
-      date: '2026-09-25',
-      text: "Renforcement du partenariat avec la Compagnie Nationale d'Assurance Agricole (CNAAS) pour étendre l'assurance indicielle bétail face aux sécheresses et aléas pastoraux.",
-      source: 'Ministère de l’Élevage / CNAAS'
-    }
-  },
-
-  // 10. Agriculture, Souveraineté Alimentaire et Surveillance
-  {
-    ids: ['promise_180', 'promise_181', 'promise_36'],
-    newStatus: 'encours',
-    update: {
-      date: '2026-09-29',
-      text: "La Direction de la Protection des Végétaux (DPV) déploie un système numérique de veille contre les ravageurs de cultures ; concomitamment, intensification des contrôles douaniers et policiers contre les détournements d'engrais et semences subventionnés.",
-      source: 'DPV / Police Nationale / APS (29-09-2026)'
-    }
-  },
-  {
-    ids: ['promise_35', 'promise_178'],
-    newStatus: 'encours',
-    update: {
-      date: '2026-09-15',
-      text: "Travaux de la Commission consultative foncière pour l'attribution de baux ruraux sécurisés aux coopératives agricoles familiales et gel des spoliations foncières dans les zones agricoles périurbaines.",
-      source: 'Ministère de l’Agriculture / Conseil des ministres'
-    }
-  },
-
-  // 11. Entrepreneuriat des Jeunes et des Femmes (DER/FJ & FONSIS)
-  {
-    ids: ['promise_31', 'promise_159'],
-    newStatus: 'encours',
-    update: {
-      date: '2026-09-27',
-      text: "Nouvelles vagues de financements ciblés de la DER/FJ pour l'autonomisation économique des femmes et jeunes porteurs de projets (ex. Ndiassane, Thiès) et investissement d'un milliard FCFA par WE! Fund (FONSIS) dans des PME locales de production.",
-      source: 'DER/FJ / FONSIS / APS'
-    }
-  },
-
-  // 12. Santé : Couverture Sanitaire, Médicaments & Handicap
-  {
-    ids: ['promise_50', 'promise_264'],
-    newStatus: 'encours',
-    update: {
-      date: '2026-10-02',
-      text: "Audit approfondi de la dette hospitalière de l'Agence de la CMU/CSU et redéfinition des mécanismes de subvention et de tarification sociale pour garantir l'accès universel aux soins d'urgence.",
-      source: 'Ministère de la Santé et de l’Action Sociale'
-    }
-  },
-  {
-    ids: ['promise_57'],
-    newStatus: 'encours',
-    update: {
-      date: '2026-09-20',
-      text: "Accélération du soutien à l'industrie pharmaceutique locale (Institut Pasteur de Dakar, Medis, etc.) et révision des procédures d'homologation par l'Agence sénégalaise de Réglementation Pharmaceutique (ARP).",
-      source: 'Ministère de la Santé / ARP'
-    }
-  },
-  {
-    ids: ['promise_60', 'promise_236', 'promise_266'],
-    newStatus: 'encours',
-    update: {
-      date: '2026-09-25',
-      text: "Décentralisation des commissions de délivrance de la Carte d'Égalité des Chances (CEC) dans les régions pour fluidifier l'accès effectif à la gratuité des soins et à l'appareillage pour les personnes à mobilité réduite.",
-      source: 'Ministère de la Famille et des Solidarités'
-    }
-  },
-
-  // 13. Commerce, Pouvoir d'achat & Prix des Denrées
-  {
-    ids: ['promise_152'],
-    newStatus: 'encours',
-    update: {
-      date: '2026-09-10',
-      text: "Déploiement des brigades de contrôle du Service Régional du Commerce pour veiller au respect des prix plafonnés des denrées de base (riz brisé, huile, sucre, farine, ciment) dans les marchés et boutiques de proximité.",
-      source: 'Ministère de l’Industrie et du Commerce'
-    }
-  },
-
-  // 14. Numérique : New Deal Technologique & Souveraineté des Données
-  {
-    ids: ['promise_97', 'promise_98'],
-    newStatus: 'encours',
-    update: {
-      date: '2026-09-22',
-      text: "Concertations sur la stratégie du 'New Deal Technologique' : révision de la législation sur la protection des données personnelles, renforcement de la Commission des données et projets d'infrastructures cloud souveraines nationales.",
-      source: 'Ministère du Numérique / Présidence'
-    }
-  },
-
-  // 15. Lutte contre la corruption & Institutions
-  {
-    ids: ['promise_4'],
-    newStatus: 'encours',
-    update: {
-      date: '2026-09-15',
-      text: "Finalisation des propositions de modification de la loi organique sur le Conseil Supérieur de la Magistrature (CSM) pour limiter l'intervention du pouvoir exécutif dans les affectations des magistrats du siège.",
-      source: 'Ministère de la Justice / Rapport des Assises'
-    }
-  },
-  {
-    ids: ['promise_17', 'promise_18'],
-    newStatus: 'realise',
-    update: {
-      date: '2026-10-01',
-      text: "Opérationnalisation complète du Pool Judiciaire Financier (PJF) et saisine régulière des juges d'instruction financiers sur les rapports d'audit de l'OFNAC et des corps de contrôle de l'État.",
-      source: 'Parquet financier / Presse nationale'
-    }
-  },
-  {
-    ids: ['promise_100', 'promise_126'],
-    newStatus: 'encours',
-    update: {
-      date: '2026-09-10',
-      text: "Généralisation de la procédure d'appel public à candidatures pour le recrutement des directeurs des établissements publics et poursuite de l'audit biométrique des effectifs de l'administration publique.",
-      source: 'Secrétariat Général du Gouvernement'
-    }
-  },
-  {
-    ids: ['promise_93'],
-    newStatus: 'realise',
-    update: {
-      date: '2026-09-29',
-      text: "Exploitation opérationnelle du nanosatellite GaindéSat-1A par l'Agence Sénégalaise d'Études Spatiales (ASES) pour le suivi environnemental, la gestion de l'eau et la surveillance côtière.",
-      source: 'ASES / APS (29-09-2026)'
-    }
-  },
-  {
-    ids: ['promise_48', 'promise_49'],
-    newStatus: 'encours',
-    update: {
-      date: '2026-09-28',
-      text: "Validation des études actualisées du projet de transfert d'eau des canaux Cayor et Baol et programmation des ouvrages hydrauliques prioritaires dans le budget d'investissement 2027.",
-      source: 'Ministère de l’Hydraulique et de l’Assainissement'
+  // ── 1. Normalisation non-destructive & audit d'intégrité de promises.json ──
+  let normalizedPromises = 0;
+  for (const p of promises) {
+    const before = JSON.stringify(p.mises_a_jour || []);
+    normalizePromiseUpdates(p);
+    if (JSON.stringify(p.mises_a_jour) !== before) {
+      normalizedPromises++;
     }
   }
-];
 
-// Appliquer les mises à jour aux engagements
-let promisesModifiedCount = 0;
-let newUpdatesAddedCount = 0;
-let statusUpgradedCount = 0;
+  const integrity = auditPromisesIntegrity(promises);
+  console.log('--- 1. INTÉGRITÉ DE PROMISES.JSON ---');
+  console.log(`  Engagements normalisés (format/tri/cite) : ${normalizedPromises}`);
+  console.log(`  Total mises à jour factuelles            : ${integrity.totalUpdates}`);
+  console.log(`  Balises [cite: ...] résiduelles          : ${integrity.citeArtifacts.length}`);
+  console.log(`  Incohérences text/description            : ${integrity.schemaMismatch.length}`);
+  console.log(`  Mises à jour non triées                  : ${integrity.unsortedUpdates.length}`);
+  console.log(`  « Réalisé » sans preuve                  : ${integrity.unsupportedRealise.length}`);
+  console.log(`  « En cours » sans preuve                 : ${integrity.unsupportedEncours.length}`);
+  console.log(`  « Réalisé » contradictoires              : ${integrity.contradictoryRealise.length}`);
+  if (integrity.unsupportedEncours.length > 0) {
+    console.warn(`  ⚠️ Engagements en cours sans mise à jour : ${integrity.unsupportedEncours.join(', ')}`);
+  }
+  if (integrity.contradictoryRealise.length > 0) {
+    console.warn(`  ⚠️ Engagements réalisés contradictoires  : ${integrity.contradictoryRealise.join(', ')}`);
+  }
 
-updatesRegistry.forEach(entry => {
-  entry.ids.forEach(pId => {
-    const promise = promisesData.promises.find(p => p.id === pId);
-    if (!promise) {
-      console.warn(`Attention: Promesse ${pId} non trouvée`);
-      return;
+  // Construire l'index strict des 300 engagements
+  const promiseIndex = buildPromiseIndex(promises);
+
+  // ── 2. Ré-évaluation stricte des brouillons existants (drafts.json) ──
+  let draftsUpgraded = 0;
+  let draftsCleared = 0;
+  for (const d of drafts) {
+    if (d.status && d.status !== 'pending') continue;
+    const match = matchArticleToPromise(d, promiseIndex, { minScore: 0.74 });
+    if (match) {
+      const changed = d.promise_id !== match.id || d.type !== 'promise_update';
+      d.promise_id = match.id;
+      d.type       = 'promise_update';
+      d.domain     = match.domaine;
+      d.confidence = match.score;
+      d.keywords   = match.matchedTerms || [];
+      if (changed) draftsUpgraded++;
+    } else if (d.promise_id && !d._manual_link) {
+      // Nettoyer les anciens faux liens automatiques (ex: promise_139 sur tout Conseil des ministres)
+      d.promise_id = null;
+      if (d.type === 'promise_update') d.type = 'news';
+      draftsCleared++;
+    }
+  }
+
+  // ── 3. Proposer des brouillons "promise_update" depuis les actus récentes de sources fiables ──
+  // Date de référence = date la plus récente observée dans news.json (évite les décalages d'horloge)
+  let latestNewsIso = '';
+  for (const n of news) {
+    const iso = parseDateToIso(n.date);
+    if (iso && iso > latestNewsIso) latestNewsIso = iso;
+  }
+  const refDate = latestNewsIso ? new Date(`${latestNewsIso}T23:59:59Z`) : new Date();
+  const cutoffMs = refDate.getTime() - RECENT_DAYS_FOR_PROPOSALS * 24 * 60 * 60 * 1000;
+
+  const existingDraftKeys = new Set();
+  const existingDraftUrls = new Set();
+  const existingDraftTitles = new Set();
+  for (const d of drafts) {
+    if (d._dedup_key) existingDraftKeys.add(d._dedup_key);
+    if (d.source_url) existingDraftUrls.add(d.source_url.trim());
+    if (d.title) existingDraftTitles.add(normalizeText(d.title).slice(0, 70));
+  }
+
+  // Index des mises à jour déjà présentes dans promises.json pour ne pas re-proposer du déjà intégré
+  const promiseUpdateTexts = new Map();
+  for (const p of promises) {
+    const combined = (p.mises_a_jour || [])
+      .map(u => `${u.date || ''} ${normalizeText(u.text || u.description || '')}`)
+      .join(' | ');
+    promiseUpdateTexts.set(p.id, combined);
+  }
+
+  let newProposalDrafts = 0;
+  const proposalsToInsert = [];
+
+  for (const n of news) {
+    if (n.is_promise_update) continue;
+    const iso = parseDateToIso(n.date);
+    if (!iso) continue;
+    const ts = new Date(`${iso}T12:00:00Z`).getTime();
+    if (isNaN(ts) || ts < cutoffMs) continue;
+
+    if (!TRUSTED_SOURCES_RX.test(n.source || '')) continue;
+
+    const match = matchArticleToPromise(n, promiseIndex, { minScore: 0.78 });
+    if (!match) continue;
+
+    const url = (n.link || '').trim();
+    const normT = normalizeText(n.title || '').slice(0, 70);
+    const key = makeDedupKey(url, n.title || '');
+    if (existingDraftKeys.has(key) || (url && existingDraftUrls.has(url)) || existingDraftTitles.has(normT)) {
+      continue;
     }
 
-    let modified = false;
-
-    // Mise à jour de statut si spécifié
-    if (entry.newStatus && promise.status !== entry.newStatus) {
-      // Si c'était 'non-lance' et qu'on passe à 'encours' ou 'realise'
-      console.log(`[Statut] ${promise.id} (${promise.domaine}) : ${promise.status} -> ${entry.newStatus}`);
-      promise.status = entry.newStatus;
-      statusUpgradedCount++;
-      modified = true;
+    // Éviter de proposer si la promesse a déjà une mise à jour exacte à cette date
+    const existingText = promiseUpdateTexts.get(match.id) || '';
+    if (existingText.includes(iso)) {
+      continue;
     }
 
-    // Ajout de la mise à jour si non déjà présente
-    if (entry.update) {
-      promise.mises_a_jour = promise.mises_a_jour || [];
-      const exists = promise.mises_a_jour.some(u => 
-        (u.date === entry.update.date && u.text && u.text.substring(0, 40) === entry.update.text.substring(0, 40)) ||
-        (u.text && u.text.includes(entry.update.source))
-      );
+    existingDraftKeys.add(key);
+    if (url) existingDraftUrls.add(url);
+    existingDraftTitles.add(normT);
 
-      if (!exists) {
-        promise.mises_a_jour.unshift({
-          date: entry.update.date,
-          text: entry.update.text,
-          description: entry.update.text,
-          source: entry.update.source
-        });
-        newUpdatesAddedCount++;
-        modified = true;
+    proposalsToInsert.push({
+      id: `draft_auto_${iso.replace(/-/g, '')}_${key.slice(0, 8)}`,
+      _dedup_key: key,
+      type: 'promise_update',
+      promise_id: match.id,
+      title: n.title,
+      description: (n.excerpt || n.title || '').slice(0, 380),
+      source: n.source || 'Presse nationale',
+      source_url: url,
+      date: iso,
+      domain: match.domaine,
+      confidence: match.score,
+      keywords: match.matchedTerms || [],
+      status: 'pending',
+      created_at: new Date().toISOString()
+    });
+    newProposalDrafts++;
+  }
+
+  if (proposalsToInsert.length > 0) {
+    // Insérer en tête tout en respectant MAX_DRAFTS (prioriser les promise_update)
+    const combined = [...proposalsToInsert, ...drafts];
+    const promiseDrafts = combined.filter(d => d.type === 'promise_update');
+    const otherDrafts   = combined.filter(d => d.type !== 'promise_update');
+    draftsData.drafts   = [...promiseDrafts, ...otherDrafts].slice(0, MAX_DRAFTS);
+  }
+
+  console.log('\n--- 2. RAPPROCHEMENT DES BROUILLONS (DRAFTS.JSON) ---');
+  console.log(`  Brouillons reliés / mis à niveau         : ${draftsUpgraded}`);
+  console.log(`  Anciens faux liens supprimés             : ${draftsCleared}`);
+  console.log(`  Nouvelles propositions (14j, fiables)    : ${newProposalDrafts}`);
+  console.log(`  Total brouillons "promise_update" actifs : ${(draftsData.drafts || []).filter(d => d.type === 'promise_update' && d.status === 'pending').length}`);
+
+  // ── 4. Nettoyage rétroactif des liaisons news.json (si demandé) ──
+  let newsRelinked = 0;
+  let newsCleared = 0;
+  let newsKeptManual = 0;
+  let newsMatchedTotal = 0;
+
+  if (CLEAN_NEWS_LINKS) {
+    for (const n of news) {
+      // Préserver les articles générés manuellement depuis un engagement
+      if (n.is_promise_update === true && n.promise_id && promiseIndex.byId.has(n.promise_id)) {
+        newsKeptManual++;
+        newsMatchedTotal++;
+        continue;
       }
-    }
-
-    if (modified) promisesModifiedCount++;
-  });
-});
-
-// Mettre à jour la date de révision globale
-promisesData.last_updated = new Date().toISOString();
-
-// Sauvegarder promises.json
-fs.writeFileSync(PROMISES_FILE, JSON.stringify(promisesData, null, 2), 'utf8');
-console.log(`\n=== PROMISES.JSON MIS À JOUR ===`);
-console.log(`- Engagements modifiés : ${promisesModifiedCount}`);
-console.log(`- Mises à jour factuelles ajoutées : ${newUpdatesAddedCount}`);
-console.log(`- Statuts promus (ex: non-lancé -> en cours/réalisé) : ${statusUpgradedCount}`);
-
-// Mise à jour des brouillons dans drafts.json pour les lier aux promesses
-if (draftsData.drafts && Array.isArray(draftsData.drafts)) {
-  let draftsLinkedCount = 0;
-
-  const draftMatchers = [
-    { regex: /établissement.*privé.*enseignement supérieur.*non reconnu/i, promise_id: 'promise_244', domain: 'Enseignement Supérieur' },
-    { regex: /abris provisoires.*daara.*éducation/i, promise_id: 'promise_64', domain: 'Éducation' },
-    { regex: /fonds spéciaux.*pastef/i, promise_id: 'promise_140', domain: 'Finances' },
-    { regex: /deuxième tronçon du ter/i, promise_id: 'promise_80', domain: 'Transport' },
-    { regex: /laboratoire.*vétérinaire.*saint-louis/i, promise_id: 'promise_44', domain: 'Élevage' },
-    { regex: /der\/fj.*femmes.*ndiassane/i, promise_id: 'promise_31', domain: 'Entrepreneuriat' },
-    { regex: /crimes contre l’humanité.*violences.*2021/i, promise_id: 'promise_101', domain: 'Justice' },
-    { regex: /grâce à 984 condamnés/i, promise_id: 'promise_10', domain: 'Justice' },
-    { regex: /fonsis.*we! fund/i, promise_id: 'promise_20', domain: 'Économie' },
-    { regex: /dpv.*surveillance numérique.*nuisibles/i, promise_id: 'promise_180', domain: 'Agriculture' },
-    { regex: /rentrée scolaire.*conseil interministériel/i, promise_id: 'promise_67', domain: 'Éducation' },
-    { regex: /diplomatie spatiale.*ases/i, promise_id: 'promise_93', domain: 'Défense' },
-    { regex: /conseil des ministres/i, promise_id: 'promise_139', domain: 'Finances' },
-  ];
-
-  draftsData.drafts.forEach(d => {
-    const text = (d.title + ' ' + (d.description || '')).toLowerCase();
-    for (const m of draftMatchers) {
-      if (m.regex.test(text)) {
-        d.promise_id = m.promise_id;
-        d.type = 'promise_update';
-        d.confidence = 0.90;
-        if (m.domain) d.domain = m.domain;
-        draftsLinkedCount++;
-        break;
+      const match = matchArticleToPromise(n, promiseIndex, { minScore: 0.74 });
+      const nextId = match ? match.id : null;
+      const prevId = n.promise_id || null;
+      if (nextId !== prevId) {
+        if (nextId) newsRelinked++;
+        else newsCleared++;
+        n.promise_id = nextId;
       }
+      if (nextId) newsMatchedTotal++;
     }
-  });
+    console.log('\n--- 3. NETTOYAGE RÉTROACTIF DES LIAISONS NEWS.JSON ---');
+    console.log(`  Liaisons manuelles préservées            : ${newsKeptManual}`);
+    console.log(`  Liaisons corrigées / ajoutées            : ${newsRelinked}`);
+    console.log(`  Faux liens supprimés                     : ${newsCleared}`);
+    console.log(`  Total articles liés fiablement           : ${newsMatchedTotal} / ${news.length}`);
+  }
 
-  draftsData.last_updated = new Date().toISOString();
-  fs.writeFileSync(DRAFTS_FILE, JSON.stringify(draftsData, null, 2), 'utf8');
-  console.log(`\n=== DRAFTS.JSON MIS À JOUR ===`);
-  console.log(`- Brouillons automatiquement reliés à des engagements : ${draftsLinkedCount}`);
+  // ── 5. Persistance idempotente (zéro écriture si rien n'a changé) ──
+  const promisesChanged = stableContentSignature(promisesData) !== beforePromisesSig;
+  const draftsChanged   = stableContentSignature(draftsData) !== beforeDraftsSig;
+  const newsChanged     = stableContentSignature(newsData) !== beforeNewsSig;
+
+  const changedFiles = [];
+
+  if (!DRY_RUN) {
+    if (promisesChanged) {
+      promisesData.last_updated = new Date().toISOString();
+      fs.writeFileSync(PROMISES_FILE, JSON.stringify(promisesData, null, 2), 'utf8');
+      changedFiles.push('promises.json');
+    }
+    if (draftsChanged) {
+      draftsData.last_updated = new Date().toISOString();
+      fs.writeFileSync(DRAFTS_FILE, JSON.stringify(draftsData, null, 2), 'utf8');
+      changedFiles.push('drafts.json');
+    }
+    if (newsChanged) {
+      newsData.last_updated = new Date().toISOString();
+      fs.writeFileSync(NEWS_FILE, JSON.stringify(newsData, null, 2), 'utf8');
+      changedFiles.push('news.json');
+    }
+  }
+
+  console.log('\n--- 4. RÉSUMÉ DE PERSISTANCE ---');
+  if (DRY_RUN) {
+    console.log('  Mode --dry-run : aucun fichier écrit.');
+  } else if (changedFiles.length === 0) {
+    console.log('  ✅ Aucun changement de fond détecté (idempotent — aucune écriture).');
+  } else {
+    console.log(`  ✅ Fichiers mis à jour : ${changedFiles.join(', ')}`);
+  }
+
+  // ── 6. Reconstruction SEO des pages engagements si promises.json a changé ou --rebuild-seo ──
+  if (!DRY_RUN && (promisesChanged || REBUILD_SEO)) {
+    console.log('\n--- 5. RECONSTRUCTION DES PAGES SEO ENGAGEMENTS ---');
+    execFileSync(process.execPath, [path.join(__dirname, 'generate_engagement_pages.js')], {
+      cwd: REPO_DIR,
+      stdio: 'inherit'
+    });
+    changedFiles.push('engagements', 'sitemap.xml');
+  }
+
+  // ── 7. Synchronisation Git uniquement si de vrais changements existent ──
+  if (!NO_GIT && !DRY_RUN) {
+    if (changedFiles.length > 0) {
+      console.log('\n🚀 Synchronisation Git des changements réels...');
+      syncWithRemote(REPO_DIR, {
+        filesToStage: [...new Set(changedFiles)],
+        commitMessage: 'chore(engagements): mise a jour rigoureuse des engagements et rapprochements',
+        logger: console.log
+      });
+    } else {
+      console.log('\nℹ️ Aucun changement réel à committer dans Git.');
+    }
+  }
+
+  console.log('\nOpération terminée avec succès.');
 }
 
-const noGit = process.argv.includes('--no-git');
-if (!noGit) {
-  console.log('\n🚀 Synchronisation Git des engagements et actualités...');
-  syncWithRemote(repoDir, {
-    filesToStage: ['promises.json', 'drafts.json', 'news.json'],
-    commitMessage: 'chore(engagements): synchronisation automatique des engagements, actualités et brouillons',
-    logger: console.log
-  });
+if (require.main === module) {
+  main();
 }
-
-console.log('\nOpération terminée avec succès.');

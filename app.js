@@ -655,11 +655,12 @@ async function loadPromisesData() {
             // Vérifier si en retard
             const isLate = checkIfLate(status, deadline);
             
-            // Normaliser les mises à jour
+            // Normaliser les mises à jour (triées de la plus récente à la plus ancienne, source conservée)
             const updates = (p.mises_a_jour || []).map(update => ({
                 date: update.date || '',
-                description: update.text || update.description || 'Mise à jour'
-            }));
+                description: update.text || update.description || 'Mise à jour',
+                source: update.source || ''
+            })).sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
             
             return {
                 id: p.id || Math.random().toString(36).substr(2, 9),
@@ -962,8 +963,9 @@ function generateTestPromises() {
         
         const updates = (p.mises_a_jour || []).map(update => ({
             date: update.date || '',
-            description: update.text || update.description || 'Mise à jour'
-        }));
+            description: update.text || update.description || 'Mise à jour',
+            source: update.source || ''
+        })).sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
         
         return {
             id: p.id,
@@ -1135,6 +1137,7 @@ function setupDailyPromise() {
                             <div class="update-item-small">
                                 <div class="update-date-small">${formatDateProper(update.date || '')}</div>
                                 <div class="update-text-small">${update.description || 'Mise à jour'}</div>
+                                ${update.source ? `<div class="update-source-small" style="font-size:0.75rem;color:#64748b;margin-top:0.2rem;"><i class="fas fa-link"></i> ${update.source}</div>` : ''}
                             </div>
                         `).join('')}
                     </div>
@@ -1736,6 +1739,7 @@ function renderPromises(promises) {
                                 <div class="update-item">
                                     <div class="update-date">${formatDateProper(update.date || '')}</div>
                                     <div class="update-text">${update.description || 'Mise à jour des engagements'}</div>
+                                    ${update.source ? `<div class="update-source" style="font-size:0.75rem;color:#64748b;margin-top:0.2rem;"><i class="fas fa-link"></i> ${update.source}</div>` : ''}
                                 </div>
                             `).join('')}
                         </div>
@@ -4055,10 +4059,10 @@ function shareToPlatform(promiseId, platform) {
         });
     }
     
-    // Dernière mise à jour
+    // Dernière mise à jour (updates est trié du plus récent au plus ancien)
     let derniereUpdate = '';
     if (promise.updates && promise.updates.length > 0) {
-        const lastUpdate = promise.updates[promise.updates.length - 1];
+        const lastUpdate = promise.updates[0];
         derniereUpdate = lastUpdate.description || 'Mise à jour récente';
     }
     
@@ -4787,14 +4791,14 @@ function exportData(format = 'csv') {
             const deadline = p.deadline ? new Date(p.deadline) : null;
             const joursRestants = deadline ? Math.ceil((deadline - new Date()) / 86400000) : 'N/A';
             const lastUpdate = p.updates && p.updates.length > 0 
-                ? p.updates[p.updates.length - 1].description 
+                ? (p.updates[0].description || '') 
                 : '';
             
             return [
                 p.id || '',
                 `"${(p.engagement || '').replace(/"/g, '""')}"`,
                 p.domain || p.domaine || '',
-                p.statut || '',
+                p.status || p.statut || '',
                 p.priorite || '',
                 p.deadline || '',
                 joursRestants,

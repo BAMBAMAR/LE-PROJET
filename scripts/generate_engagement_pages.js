@@ -36,6 +36,7 @@ function getStatusBadge(status) {
 
 console.log(`Génération des pages SEO pour ${promises.length} engagements...`);
 
+const globalLastMod = (promisesRaw.last_updated || new Date().toISOString()).slice(0, 10);
 const sitemapUrls = [];
 
 promises.forEach((p, idx) => {
@@ -47,20 +48,31 @@ promises.forEach((p, idx) => {
   const delaiText = escapeHtml(p.delai || 'Mandat 2024-2029');
   const statusInfo = getStatusBadge(p.status);
   const canonicalUrl = `https://www.projetbi.org/engagements/${id}`;
-  const updates = Array.isArray(p.mises_a_jour) ? p.mises_a_jour : [];
+  const updates = (Array.isArray(p.mises_a_jour) ? [...p.mises_a_jour] : [])
+    .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+
+  const latestUpdateDate = updates.find(u => /^\d{4}-\d{2}-\d{2}/.test(u.date || ''))?.date?.slice(0, 10) || globalLastMod;
 
   sitemapUrls.push({
     loc: canonicalUrl,
-    lastmod: '2026-10-03',
+    lastmod: latestUpdateDate,
     priority: '0.8'
   });
 
-  const updatesHtml = updates.length > 0 ? updates.map(u => `
-    <div class="update-item" style="border-left: 3px solid #2D5F3F; padding-left: 1rem; margin-bottom: 1rem;">
+  const updatesHtml = updates.length > 0 ? updates.map(u => {
+    const bodyText = escapeHtml(u.text || u.description || '');
+    const srcText = (u.source || '').trim();
+    const srcHtml = srcText
+      ? `<div style="font-size: 0.8rem; color: #6B7280; margin-top: 0.35rem;">🔗 Source : ${escapeHtml(srcText)}</div>`
+      : '';
+    return `
+    <div class="update-item" style="border-left: 3px solid #2D5F3F; padding-left: 1rem; margin-bottom: 1.15rem;">
       <div style="font-size: 0.85rem; font-weight: 700; color: #2D5F3F;">📅 ${escapeHtml(u.date || '')}</div>
-      <div style="font-size: 0.95rem; color: #374151; margin-top: 0.25rem;">${escapeHtml(u.text || '')}</div>
+      <div style="font-size: 0.95rem; color: #374151; margin-top: 0.25rem; line-height: 1.55;">${bodyText}</div>
+      ${srcHtml}
     </div>
-  `).join('') : '<p style="color: #6B7280; font-style: italic;">Aucune mise à jour formelle enregistrée pour l\'instant.</p>';
+  `;
+  }).join('') : '<p style="color: #6B7280; font-style: italic;">Aucune mise à jour formelle enregistrée pour l\'instant.</p>';
 
   const html = `<!DOCTYPE html>
 <html lang="fr">
@@ -229,11 +241,11 @@ console.log(`✅ 300 pages générées avec succès dans ${outDir}`);
 
 // Générer le sitemap complet avec toutes les pages
 const baseUrls = [
-  { loc: 'https://www.projetbi.org/', lastmod: '2026-10-03', changefreq: 'daily', priority: '1.0' },
-  { loc: 'https://www.projetbi.org/actualites', lastmod: '2026-10-03', changefreq: 'daily', priority: '0.95' },
-  { loc: 'https://www.projetbi.org/ideologie', lastmod: '2026-10-03', changefreq: 'weekly', priority: '0.90' },
-  { loc: 'https://www.projetbi.org/Livre-Programme-Bassirou-Diomaye-Faye.pdf', lastmod: '2026-10-03', changefreq: 'monthly', priority: '0.80' },
-  { loc: 'https://www.projetbi.org/rss.xml', lastmod: '2026-10-03', changefreq: 'daily', priority: '0.70' }
+  { loc: 'https://www.projetbi.org/', lastmod: globalLastMod, changefreq: 'daily', priority: '1.0' },
+  { loc: 'https://www.projetbi.org/actualites', lastmod: globalLastMod, changefreq: 'daily', priority: '0.95' },
+  { loc: 'https://www.projetbi.org/ideologie', lastmod: globalLastMod, changefreq: 'weekly', priority: '0.90' },
+  { loc: 'https://www.projetbi.org/Livre-Programme-Bassirou-Diomaye-Faye.pdf', lastmod: '2024-04-02', changefreq: 'monthly', priority: '0.80' },
+  { loc: 'https://www.projetbi.org/rss.xml', lastmod: globalLastMod, changefreq: 'daily', priority: '0.70' }
 ];
 
 const allUrls = baseUrls.concat(sitemapUrls);
