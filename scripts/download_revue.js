@@ -340,7 +340,7 @@ async function run() {
       try {
         log(`🔍 [OCR] Extraction automatique des manchettes et verbes d'assaut...`);
         const { extractPressHeadlines } = require('./extract_press_headlines');
-        await extractPressHeadlines({ limit: 25 });
+        await extractPressHeadlines({ limit: 50 });
       } catch (ocrErr) {
         log(`⚠️ [OCR] Note : ${ocrErr.message}`);
       }

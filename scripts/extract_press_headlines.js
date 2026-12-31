@@ -1,13 +1,12 @@
 /**
  * scripts/extract_press_headlines.js
- * 
- * Pipeline OCR Haute Fidélité pour les Unes de quotidiens sénégalais.
- * - Analyse les images de Unes dans revuedepresse/ référencées dans press.json
- * - Utilise Tesseract.js (blocs, lignes, mots, boîtes englobantes & scores de confiance)
- * - Détecte et marque les collages multi-journaux (ex: RP221) et les journaux sportifs
- * - Identifie le journal par ISSN, bandeau supérieur (top 28%) et regex à frontières de mots
- * - Reconstruit proprement les manchettes en filtrant le bruit OCR et les parasites visuels
- * - Calcule un score de qualité OCR (ocrQuality 0–100) et détecte le verbe d'assaut exact
+ *
+ * Pipeline OCR Haute Fidélité v3 pour les Unes de quotidiens sénégalais.
+ * - Analyse TOUTES les Unes de revuedepresse/ référencées dans press.json (jusqu'à 50)
+ * - Identifie plus de 35 quotidiens sénégalais par ISSN, site/email, slogan et bandeau supérieur
+ * - Détecte de manière fiable les collages multi-journaux (ex: RP221) et les journaux sportifs
+ * - Découpe les colonnes fusionnées par Tesseract et extrait la manchette principale propre
+ * - Calcule un score de qualité OCR (ocrQuality 0–100) et le mot/verbe fort réel
  */
 
 const fs = require('fs');
@@ -18,40 +17,54 @@ const PROJECT_DIR = path.resolve(__dirname, '..');
 const PRESS_JSON_PATH = path.join(PROJECT_DIR, 'press.json');
 const SECONDARY_PROJECT_DIR = path.resolve(PROJECT_DIR, '../PROJETBI-V2');
 
-// Identification haute précision des quotidiens sénégalais :
-// - strongPatterns : identifiants sans ambiguïté (valables partout sur la page)
-// - topPatterns    : mots courants à ne valider que dans le bandeau supérieur (top 28% de la Une)
-// - issns          : numéros ISSN officiels figurant sous le bandeau de manchette
 const KNOWN_PAPERS = [
-  { name: "L'Observateur", issns: ['0851-8599', '0851 8599'], strongPatterns: [/\bl['’]?\s*observateur\b/i, /\blobservateur\b/i, /\bl['’]obs\b/i], topPatterns: [/\bobs\b/i] },
+  { name: "L'Observateur", issns: ['0851-8599', '0851 8599', '0851-859'], strongPatterns: [/\bl['’]?\s*observateur\b/i, /\blobservateur\b/i, /\bl['’]obs\b/i, /\bgfm\b/i], topPatterns: [/\bobs\b/i] },
   { name: "Le Soleil", issns: ['0850-0704', '0850 0704'], strongPatterns: [/\ble\s+soleil\b/i, /\blesoleil\.sn\b/i], topPatterns: [/\bsoleil\b/i] },
   { name: "Les Échos", issns: ['2517-8792', '2517 8792'], strongPatterns: [/\bles\s+[eé]chos\b/i], topPatterns: [/\b[eé]chos\b/i] },
   { name: "EnQuête", issns: ['2230-133x', '2230 133x', '2230-133'], strongPatterns: [/\benqu[eê]teplus\b/i, /\bquotidien\s+enqu[eê]te\b/i], topPatterns: [/\benqu[eê]te\b/i] },
-  { name: "Walf Quotidien", issns: ['0850-721x', '0850 721x'], strongPatterns: [/\bwalf\s*quotidien\b/i, /\bwalfadjri\b/i, /\bwalfnet\b/i], topPatterns: [/\bwalf\b/i] },
-  { name: "Sud Quotidien", issns: ['0850-3060', '0850 3060'], strongPatterns: [/\bsud\s+quotidien\b/i, /\bsudonline\b/i], topPatterns: [/\bsud\s*quotidien\b/i] },
+  { name: "Walf Quotidien", issns: ['0850-721x', '0850 721x'], strongPatterns: [/\bwalf\s*quotidien\b/i, /\bwalfadjri\b/i, /\bwalfnet\b/i, /\bwalf-groupe\b/i], topPatterns: [/\bwalf/i] },
+  { name: "Sud Quotidien", issns: ['0850-3060', '0850 3060'], strongPatterns: [/\bsud\s+quotidien\b/i, /\bsudonline\b/i], topPatterns: [/\bsud\b/i] },
   { name: "Libération", issns: ['0851-5360', '0851 5360'], strongPatterns: [/\blib[eé]ration\s+quotidien\b/i], topPatterns: [/\blib[eé]ration\b/i] },
   { name: "Source A", issns: ['2712-6242', '2712 6242'], strongPatterns: [/\bsource\s*a\b/i, /\bsourcea\b/i], topPatterns: [/\bsource\s*a\b/i] },
   { name: "Yoor-Yoor", issns: [], strongPatterns: [/\byoor[\s-]*yoor\b/i], topPatterns: [/\byoor\b/i] },
   { name: "Bés Bi", issns: [], strongPatterns: [/\bb[eé]s\s+bi\b/i, /\bbesbi\b/i, /\bb[eé]s\s+bi\s+le\s+jour\b/i], topPatterns: [/\bb[eé]s\s+bi\b/i] },
   { name: "L'As", issns: ['0851-9978', '0851 9978'], strongPatterns: [/\bl['’]as\s+quotidien\b/i, /\blasnews\b/i], topPatterns: [/(?:^|\s)l['’]as(?:\s|$)/i] },
-  { name: "Tribune", issns: ['2230-1364'], strongPatterns: [/\bla\s+tribune\b/i, /\btribune\s+quotidien\b/i], topPatterns: [/\btribune\b/i] },
+  { name: "Tribune", issns: ['2230-1364', '0851-53'], strongPatterns: [/\bla\s+tribune\b/i, /\btribune\s+quotidien\b/i, /\bsatribune\b/i], topPatterns: [/\btribune\b/i] },
   { name: "Le Quotidien", issns: ['0851-7045', '0851 7045'], strongPatterns: [/\blequotidien\.sn\b/i], topPatterns: [/^le\s+quotidien\b/i] },
-  { name: "Direct News", issns: [], strongPatterns: [/\bdirect\s+news\b/i, /\bdirectnews\b/i], topPatterns: [/\bdirect\s+news\b/i] },
+  { name: "Direct News", issns: [], strongPatterns: [/\bdirect\s+news\b/i, /\bdirectnews\b/i], topPatterns: [/\bdirect\s*news\b/i] },
   { name: "Rewmi Quotidien", issns: [], strongPatterns: [/\brewmi\s+quotidien\b/i, /\brewmi\.com\b/i], topPatterns: [/\brewmi\b/i] },
-  { name: "L'Info", issns: [], strongPatterns: [/\bl['’]info\s+quotidien\b/i], topPatterns: [/\bl['’]info\b/i] },
-  { name: "Le Témoin", issns: ['0850-9018'], strongPatterns: [/\ble\s+t[eé]moin\b/i, /\btemoin\s+quotidien\b/i], topPatterns: [/\bt[eé]moin\b/i] },
+  { name: "L'Info", issns: [], strongPatterns: [/\bl['’]info\s+quotidien\b/i], topPatterns: [/\bl['’]?info\b/i] },
+  { name: "Le Témoin", issns: ['0850-9018', '0850 9018'], strongPatterns: [/\ble\s+t[eé]moin\b/i, /\btemoin\s+quotidien\b/i], topPatterns: [/\bt[eé]moin\b/i] },
   { name: "Vox Populi", issns: [], strongPatterns: [/\bvox\s+populi\b/i, /\bvoxpopuli\b/i], topPatterns: [/\bvox\s+populi\b/i] },
   { name: "L'Évidence", issns: [], strongPatterns: [/\bl['’][eé]vidence\b/i], topPatterns: [/\b[eé]vidence\b/i] },
-  { name: "Point Actu", issns: [], strongPatterns: [/\bpoint\s+actu\b/i, /\bpointactu\b/i], topPatterns: [/\bpoint\s+actu\b/i] },
-  { name: "Critik", issns: [], strongPatterns: [/\bcritik\b/i], topPatterns: [/\bcritik\b/i] },
+  { name: "Point Actu", issns: ['3084-061x', '2630-'], strongPatterns: [/\bpoint\s+actu\b/i, /\bpointactu\b/i, /information\s+juste\s+et\s+vraie/i], topPatterns: [/\bpoint\s+actu\b/i] },
+  { name: "La Dépêche", issns: ['2730-6734', '2730 6734'], strongPatterns: [/\bla\s+d[eé]p[eê]che\b/i], topPatterns: [/\bd[eé]p[eê]che\b/i] },
+  { name: "Quotidien Scoop", issns: ['3084-0910', '3084 0910'], strongPatterns: [/\bquotidien\s+scoop\b/i, /tvscoopnet/i], topPatterns: [/\bscoop\b/i] },
+  { name: "Lii Quotidien", issns: ['2730-6590', '2730 6590'], strongPatterns: [/\blii\s+quotidien\b/i], topPatterns: [/\blii\b/i] },
   { name: "Grand Panel", issns: [], strongPatterns: [/\bgrand\s+panel\b/i], topPatterns: [/\bgrand\s+panel\b/i] },
-  { name: "Lii Quotidien", issns: [], strongPatterns: [/\blii\s+quotidien\b/i], topPatterns: [/\blii\s+quotidien\b/i] },
+  { name: "En-Relief", issns: ['2630-1075', '2630 1075'], strongPatterns: [/\ben[\s-]+relief\b/i], topPatterns: [/\brelief\b/i] },
+  { name: "Le Républicain", issns: [], strongPatterns: [/\ble\s+r[eé]publicain\b/i], topPatterns: [/\br[eé]publicain\b/i] },
+  { name: "Pop", issns: [], strongPatterns: [/\bpop\s+quotidien\b/i], topPatterns: [/^pop\b/i] },
+  { name: "Révélation", issns: [], strongPatterns: [/\br[eé]v[eé]lation\s+quotidien\b/i], topPatterns: [/^r[eé]v[eé]lation\b/i] },
+  { name: "Le Dakarois", issns: [], strongPatterns: [/\ble\s+dakarois\b/i], topPatterns: [/\bdakarois\b/i] },
+  { name: "Kritik'", issns: [], strongPatterns: [/\bkritik\b/i, /\bcritik\b/i], topPatterns: [/\b[ck]ritik\b/i] },
+  { name: "Exclusif", issns: [], strongPatterns: [/\bexclusif\.net\b/i], topPatterns: [/\bexclusif\b/i] },
+  { name: "Le Verdict", issns: [], strongPatterns: [/\ble\s+verdict\b/i], topPatterns: [/\bverdict\b/i] },
+  { name: "L'Informateur", issns: [], strongPatterns: [/\bl['’]informateur\b/i], topPatterns: [/\binformateur\b/i] },
+  { name: "L'Indépendant", issns: [], strongPatterns: [/\bl['’]ind[eé]pendant\b/i], topPatterns: [/\bind[eé]pendant\b/i] },
+  { name: "24 Heures", issns: [], strongPatterns: [/\bpour\s+lire\s+l['’]essentiel\b/i], topPatterns: [/\bminutes\b/i] },
+  { name: "Le Point", issns: [], strongPatterns: [/\ble\s+point\s+quotidien\b/i], topPatterns: [/\ble\s+point\b/i] },
+  { name: "L'Éveil", issns: [], strongPatterns: [/\bl['’][eé]veil\b/i], topPatterns: [/\b[eé]veil\b/i] },
+  { name: "Subateel", issns: [], strongPatterns: [/\bsubateel\b/i], topPatterns: [/\bsubateel\b/i] },
+  { name: "Le Peuple", issns: [], strongPatterns: [/\ble\s+peuple\s+quotidien\b/i], topPatterns: [/\bpeuple\b/i] },
+  { name: "Le Parlement", issns: [], strongPatterns: [/\ble\s+parlement\b/i], topPatterns: [/\bparlement\b/i] },
   { name: "Le Mandat", issns: [], strongPatterns: [/\ble\s+mandat\s+quotidien\b/i], topPatterns: [/\ble\s+mandat\b/i] },
   { name: "Alerte Quotidien", issns: [], strongPatterns: [/\balerte\s+quotidien\b/i], topPatterns: [/\balerte\s+quotidien\b/i] },
-  { name: "L'Indépendant", issns: [], strongPatterns: [/\bl['’]ind[eé]pendant\b/i], topPatterns: [/\bind[eé]pendant\b/i] },
-  { name: "Pop", issns: [], strongPatterns: [/\bpop\s+quotidien\b/i], topPatterns: [/^pop$/i] },
-  { name: "Record", isSport: true, issns: [], strongPatterns: [/\brecord\s+sport\b/i], topPatterns: [/^record\b/i] },
+  { name: "Record", isSport: true, issns: [], strongPatterns: [/\brecord\s+sport\b/i, /\bqu['’]arrive-t-il\s+[aà]\s+teungueth/i], topPatterns: [/^record\b/i] },
   { name: "Stade", isSport: true, issns: [], strongPatterns: [/\bstade\s+quotidien\b/i], topPatterns: [/^stade\b/i] },
+  { name: "Point Actu Sport", isSport: true, issns: [], strongPatterns: [/\bpoint\s+actu\s+sport\b/i], topPatterns: [/\bpoint\s+actu\s+sport\b/i] },
+  { name: "Rewmi Sports", isSport: true, issns: [], strongPatterns: [/\brewmi\s+sports?\b/i], topPatterns: [/\brewmi\s+sports?\b/i] },
+  { name: "Tribune Sport", isSport: true, issns: [], strongPatterns: [/\btribune\s+sport\b/i], topPatterns: [/\btribune\s+sport\b/i] },
   { name: "Sunu Lamb", isSport: true, issns: [], strongPatterns: [/\bsunu\s*lamb\b/i], topPatterns: [/\bsunu\s*lamb\b/i] }
 ];
 
@@ -60,10 +73,10 @@ const SPORT_KEYWORDS = [
   'coupe de france', 'premier league', 'sunderland', 'liverpool', 'aston villa', 'real madrid',
   'barça', 'champions league', 'mercato', 'arène', 'lutte avec frappe', 'sunu lamb',
   'baye ndiaye', 'sa thiès', 'siteu', 'balla gaye', 'modou lô', 'point actu sport',
-  'rewmi sports', 'tribune sport', 'record sport', '32es de finale'
+  'rewmi sports', 'tribune sport', 'record sport', '32es de finale', 'habib diarra'
 ];
 
-const VERB_REGEX = /\b(PULVÉRISE|DÉCHIRE|HUMILIE|DÉMYSTIFIE|TIENT TÊTE|ÉLECTRIQUE|RECADRE|POURCHASSE|PARALYSE|MENACE|EXIGE|ALERTE|CONVOQUE|CONVOQUÉ|DÉNONCE|DÉNONCENT|CLOUE|RÉVÈLE|MET EN GARDE|REJETTE|S'INSURGE|ATTAQUE|ACCUSE|BLOQUE|DÉFIE|CONDAMNE|ORDONNE|TRANCHE|RÉCLAME|FUSTIGE|DÉROUTE|BALAIE|COURT-CIRCUITE|DÉTRUIT|ASSOMME|TORPILLE|FOUETTE|PIÉTINE|RECALE|ÉCARTE|COULE|SABOTE|ÉTRILLE|BROIE|TRAQUE|ACCABLE|TANCE|AFFRONTE|CORRIGE|CHARGE|CIBLE|ÉPINGLÉ|ÉPINGLE|S'EMBRASE|EXPLOSE|CUISINÉ|CUISINE|SAISIT|SAISI|LIBÈRE|POINTÉ|POINTE|TUMULTES|BRAS DE FER|TENSION|TENSIONS|CRISE|IMPASSE|FRACTURE|RUPTURE|CHOC|SCANDALE|RÉVÉLATIONS|DÉMANTÈLEMENT)\b/i;
+const VERB_REGEX = /\b(PULVÉRISE|DÉCHIRE|HUMILIE|HUMILIÉ|PERSÉCUTÉ|DÉMYSTIFIE|TIENT TÊTE|ÉLECTRIQUE|RECADRE|POURCHASSE|PARALYSE|MENACE|EXIGE|ALERTE|CONVOQUE|CONVOQUÉ|DÉNONCE|DÉNONCENT|CLOUE|RÉVÈLE|MET EN GARDE|REJETTE|S'INSURGE|ATTAQUE|ACCUSE|BLOQUE|DÉFIE|CONDAMNE|ORDONNE|TRANCHE|RÉCLAME|FUSTIGE|DÉROUTE|BALAIE|COURT-CIRCUITE|DÉTRUIT|ACCABLE|TANCE|AFFRONTE|CHARGE|ÉPINGLÉ|CUISINÉ|CUISINE|SAISIT|SAISI|LIBÈRE|GRACIE|POINTÉ|TUMULTES|BRAS DE FER|TENSION|TENSIONS|CRISE|IMPASSE|FRACTURE|RUPTURE|CHOC|SCANDALE|RÉVÉLATIONS|EXPLOSIVES|BOMBE|URGENCES|CAUCHEMARDESQUE|AUDITIONNÉ|ENTENDU)\b/i;
 
 function cleanToken(str) {
   return (str || '')
@@ -93,10 +106,6 @@ function isBoilerplate(line) {
   return false;
 }
 
-/**
- * Évalue la propreté linguistique d'une ligne OCR (0 à 100)
- * Rejette le charabia OCR ("EE CREME NO CON NO VNEEN", "TZR 757 VOUME", etc.)
- */
 function scoreTextReadability(line) {
   if (!line || line.length < 12) return 0;
   const words = line.split(/\s+/).filter(Boolean);
@@ -107,21 +116,17 @@ function scoreTextReadability(line) {
   let shortNoiseCount = 0;
 
   const vowels = /[aeiouyàâäéèêëîïôöùûüœæ]/i;
-  const commonShort = new Set(['a', 'à', 'y', 'de', 'du', 'des', 'la', 'le', 'les', 'un', 'une', 'en', 'au', 'aux', 'et', 'ou', 'où', 'ce', 'se', 'sa', 'son', 'ses', 'ne', 'ni', 'si', 'on', 'il', 'je', 'tu', 'vs', '2h', 'an', 'an', 'pm', 'pr', 'sn', 'ter', 'fmi', 'pjf', 'lfr', 'csm', 'ige', 'ofnac']);
+  const commonShort = new Set(['a', 'à', 'y', 'de', 'du', 'des', 'la', 'le', 'les', 'un', 'une', 'en', 'au', 'aux', 'et', 'ou', 'où', 'ce', 'se', 'sa', 'son', 'ses', 'ne', 'ni', 'si', 'on', 'il', 'je', 'tu', 'vs', '2h', 'an', 'pm', 'pr', 'sn', 'ter', 'fmi', 'pjf', 'lfr', 'csm', 'ige', 'ofnac']);
 
   for (const rawW of words) {
     const w = rawW.replace(/^['’\-.,;:!?]+|['’\-.,;:!?]+$/g, '');
     if (!w) { shortNoiseCount++; continue; }
-
-    // Trop long sans tiret (mots collés)
     if (w.length > 22 && !w.includes('-')) { gibberishCount++; continue; }
 
-    // Beaucoup de caractères non-lettres bizarres
     const alphaCount = (w.match(/[a-zA-ZÀ-ÿ]/g) || []).length;
     const digitCount = (w.match(/\d/g) || []).length;
     if (alphaCount === 0 && digitCount === 0) { shortNoiseCount++; continue; }
 
-    // Nombres propres (ex: 2026, 200, 1049, 2H, 7,4%)
     if (digitCount > 0 && (alphaCount <= 2 || /^\d+[.,]?\d*%?$/.test(w))) {
       validWords++;
       continue;
@@ -134,24 +139,18 @@ function scoreTextReadability(line) {
       continue;
     }
 
-    // Un mot français de 3+ lettres contient généralement une voyelle (hors acronymes connus)
-    if (!vowels.test(w) && !commonShort.has(lower) && !/^(pds|apr|cnd|sncf|crtv|dge|dgid|bhs|cba|sonatel|senelec|pastef|ofnac)$/i.test(w)) {
+    if (!vowels.test(w) && !commonShort.has(lower) && !/^(pds|apr|cnd|sncf|crtv|dge|dgid|bhs|cba|sonatel|senelec|pastef|ofnac|dnlt|acis|joj|puma)$/i.test(w)) {
       gibberishCount++;
       continue;
     }
-
-    // Consonnes répétées impossibles en français (ex: VNEEN, DRMBACKÉ, AIIRI)
     if (/[bcdfghjklmnpqrstvwxz]{5,}/i.test(w) || /[aeiouy]{4,}/i.test(w)) {
       gibberishCount++;
       continue;
     }
-
-    // Casse incohérente au milieu du mot (ex: leCadeau, Dnit) -> pénalité légère
     if (/^[a-z]+[A-Z]+[a-z]+/.test(w)) {
       gibberishCount += 0.6;
       continue;
     }
-
     validWords++;
   }
 
@@ -160,18 +159,12 @@ function scoreTextReadability(line) {
   const noiseRatio = (gibberishCount + shortNoiseCount) / total;
 
   let score = Math.round(validRatio * 100 - noiseRatio * 45);
-  // Bonus si la phrase a une structure de manchette (4 à 16 mots)
   if (words.length >= 4 && words.length <= 16) score += 10;
-  // Pénalité si trop de caractères bizarres résiduels
   const weirdChars = (line.match(/[§£¤¥¦¨©ª¬®¯°±²³µ¶¹º¼½¾¿ÆŒ×ØÞß]/g) || []).length;
   score -= weirdChars * 15;
-
   return Math.max(0, Math.min(100, score));
 }
 
-/**
- * Extrait les lignes structurées avec bounding boxes & confiance depuis Tesseract v7
- */
 function extractStructuredLines(ocrData) {
   const structured = [];
   let maxY = 1;
@@ -187,7 +180,6 @@ function extractStructuredLines(ocrData) {
 
         const lineH = Math.max(1, bbox.y1 - bbox.y0);
 
-        // Séparer les colonnes fusionnées par Tesseract si un grand vide horizontal sépare 2 blocs
         if (line.words && line.words.length > 0) {
           const goodWords = line.words.filter(w => (w.confidence || 0) >= 42 && cleanToken(w.text));
           if (!goodWords.length) continue;
@@ -219,10 +211,7 @@ function extractStructuredLines(ocrData) {
               conf: avgConf,
               h: Math.max(1, sy1 - sy0),
               w: Math.max(1, sx1 - sx0),
-              x0: sx0,
-              y0: sy0,
-              x1: sx1,
-              y1: sy1
+              x0: sx0, y0: sy0, x1: sx1, y1: sy1
             });
           }
         } else {
@@ -234,10 +223,7 @@ function extractStructuredLines(ocrData) {
             conf: Math.round(line.confidence || 0),
             h: lineH,
             w: Math.max(1, bbox.x1 - bbox.x0),
-            x0: bbox.x0,
-            y0: bbox.y0,
-            x1: bbox.x1,
-            y1: bbox.y1
+            x0: bbox.x0, y0: bbox.y0, x1: bbox.x1, y1: bbox.y1
           });
         }
       }
@@ -253,14 +239,14 @@ function extractStructuredLines(ocrData) {
   return { lines: structured, imgW: maxX, imgH: maxY };
 }
 
-function analyzeOcrData(ocrData, fallbackPaper) {
+function analyzeOcrData(ocrData, fallbackPaper, opts = {}) {
   const rawText = ocrData.text || '';
   const { lines } = extractStructuredLines(ocrData);
 
   // 1. Détection de collage multi-journaux (ex: RP221.COM / Ma Revue de Presse)
   const fullLower = rawText.toLowerCase();
-  let matchedStrongHits = new Set();
-  let matchedAnyPaperHits = new Set();
+  const matchedStrongHits = new Set();
+  const matchedAnyPaperHits = new Set();
   for (const p of KNOWN_PAPERS) {
     const issnHit = (p.issns || []).some(id => fullLower.includes(id));
     const strongHit = (p.strongPatterns || []).some(rx => rx.test(rawText));
@@ -271,7 +257,8 @@ function analyzeOcrData(ocrData, fallbackPaper) {
   const isCollage =
     /rp\s*221|221\s*\.\s*com|ma\s+revue\s+de\s+presse/i.test(rawText) ||
     matchedStrongHits.size >= 3 ||
-    matchedAnyPaperHits.size >= 5;
+    matchedAnyPaperHits.size >= 5 ||
+    (opts.index === 0 && opts.totalCount > 15 && (matchedStrongHits.size >= 2 || /sport.*record|teungueth.*ofnac/is.test(rawText)));
 
   if (isCollage) {
     return {
@@ -284,18 +271,17 @@ function analyzeOcrData(ocrData, fallbackPaper) {
     };
   }
 
-  // 2. Identification précise du journal (ISSN > Bandeau top 28% > Pattern fort)
+  // 2. Identification précise du journal (ISSN > Bandeau top 30% > Pattern fort)
   let detectedPaper = (fallbackPaper && fallbackPaper !== 'Quotidien' && fallbackPaper !== 'Revue Kiosque (Collage)')
     ? fallbackPaper
     : 'Quotidien';
   let isSportPaper = false;
 
   const topZoneText = lines
-    .filter(l => l.relY <= 0.28)
+    .filter(l => l.relY <= 0.30)
     .map(l => l.rawText)
     .join('\n');
 
-  // Priorité A : Numéro ISSN exact (100% fiable)
   let foundPaper = null;
   for (const p of KNOWN_PAPERS) {
     if ((p.issns || []).some(id => fullLower.includes(id))) {
@@ -303,7 +289,6 @@ function analyzeOcrData(ocrData, fallbackPaper) {
       break;
     }
   }
-  // Priorité B : Pattern fort ou topPattern dans le bandeau supérieur (top 28%)
   if (!foundPaper) {
     for (const p of KNOWN_PAPERS) {
       if ((p.strongPatterns || []).some(rx => rx.test(topZoneText)) ||
@@ -313,7 +298,6 @@ function analyzeOcrData(ocrData, fallbackPaper) {
       }
     }
   }
-  // Priorité C : Pattern fort sans ambiguïté sur toute la page
   if (!foundPaper) {
     for (const p of KNOWN_PAPERS) {
       if ((p.strongPatterns || []).some(rx => rx.test(rawText))) {
@@ -328,7 +312,6 @@ function analyzeOcrData(ocrData, fallbackPaper) {
     if (foundPaper.isSport) isSportPaper = true;
   }
 
-  // Détection de Une sportive
   const sportHits = SPORT_KEYWORDS.filter(k => fullLower.includes(k)).length;
   if (sportHits >= 2) isSportPaper = true;
 
@@ -339,34 +322,23 @@ function analyzeOcrData(ocrData, fallbackPaper) {
     if (isBoilerplate(l.text)) continue;
 
     const readability = scoreTextReadability(l.text);
-    if (readability < 42 || l.conf < 42) continue;
-
-    // Éviter le nom du journal lui-même comme titre
+    if (readability < 45 || l.conf < 42) continue;
     if (detectedPaper !== 'Quotidien' && l.text.toLowerCase().trim() === detectedPaper.toLowerCase()) continue;
 
-    // Score combiné : lisibilité + taille visuelle de police + zone manchette + confiance OCR + verbe fort
     let score = readability * 0.55 + l.conf * 0.30;
-
-    // Bonus zone principale de Une (entre 14% et 72% de la hauteur)
     if (l.relY >= 0.14 && l.relY <= 0.72) score += 18;
-    else if (l.relY < 0.10) score -= 12; // Oreilles / manchettes secondaires tout en haut
+    else if (l.relY < 0.10) score -= 12;
 
-    // Bonus taille de caractères (les grandes manchettes ont une hauteur de boîte nettement supérieure)
     score += Math.min(35, l.relH * 450);
 
-    // Pénaliser les fragments qui commencent par une minuscule (souvent des suites de paragraphe)
     const startsLower = /^[a-zàâäéèêëîïôöùûü]/.test(l.text);
     if (startsLower) score -= 28;
 
-    // Bonus fort pour les titres tout en MAJUSCULES ou débutant par une majuscule avec bonne hauteur
     const isUpper = l.text === l.text.toUpperCase() && /[A-ZÀ-Ý]{4,}/.test(l.text);
     if (isUpper && l.text.length >= 16) score += 16;
 
-    // Bonus si contient un verbe d'assaut / marqueur politique fort
     const vMatch = l.text.match(VERB_REGEX);
     if (vMatch) score += 16;
-
-    // Pénalité si trop court (< 18 chars) ou très fragmentaire
     if (l.text.length < 18) score -= 18;
 
     candidates.push({
@@ -389,8 +361,6 @@ function analyzeOcrData(ocrData, fallbackPaper) {
     qualityScore = Math.round(Math.min(100, (best.readability * 0.6 + best.line.conf * 0.4)));
     detectedVerb = best.verb;
 
-    // Tenter de fusionner la ligne immédiatement suivante si elle appartient au même bloc de titre
-    // (même alignement X, hauteur de police proche, écart vertical faible, bonne lisibilité)
     const mergedParts = [best.line.text];
     const nextLine = lines[best.idx + 1];
     if (nextLine && !isBoilerplate(nextLine.text)) {
@@ -413,10 +383,8 @@ function analyzeOcrData(ocrData, fallbackPaper) {
         }
       }
     }
-
     headlineCandidate = mergedParts.join(' ');
   } else {
-    // Repli sécurisé sur texte brut filtré
     const rawLines = rawText.split(/\r?\n/).map(cleanOcrLine).filter(l => !isBoilerplate(l));
     const scoredRaw = rawLines
       .map(l => ({ text: l, q: scoreTextReadability(l) }))
@@ -430,7 +398,6 @@ function analyzeOcrData(ocrData, fallbackPaper) {
     }
   }
 
-  // Nettoyage final & normalisation
   headlineCandidate = headlineCandidate
     .replace(/^[-–—•*:\s]+/, '')
     .replace(/\s+/g, ' ')
@@ -450,15 +417,14 @@ function analyzeOcrData(ocrData, fallbackPaper) {
   };
 }
 
-// Compatibilité ascendante avec les scripts existants
 function analyzeOcrText(rawText, fallbackPaper) {
   return analyzeOcrData({ text: rawText, blocks: [] }, fallbackPaper);
 }
 
 async function extractPressHeadlines(options = {}) {
-  const limit = options.limit || 30;
+  const limit = options.limit || 50;
   console.log(`\n======================================================`);
-  console.log(`🔍 PIPELINE OCR KIOSQUE PROJETBI v2 (BBox & Qualité)`);
+  console.log(`🔍 PIPELINE OCR KIOSQUE PROJETBI v3 (35+ Quotidiens)`);
   console.log(`======================================================`);
 
   if (!fs.existsSync(PRESS_JSON_PATH)) {
@@ -473,49 +439,43 @@ async function extractPressHeadlines(options = {}) {
     return;
   }
 
-  console.log(`📋 ${papers.length} une(s) référencée(s) dans press.json.`);
-  console.log(`🚀 Initialisation du worker OCR (français + analyse de blocs)...`);
+  const totalToProcess = Math.min(papers.length, limit);
+  console.log(`📋 ${papers.length} une(s) référencée(s) — traitement de ${totalToProcess} Unes...`);
 
   const worker = await createWorker('fra');
   let processedCount = 0;
   let cleanCount = 0;
 
-  for (let i = 0; i < Math.min(papers.length, limit); i++) {
+  for (let i = 0; i < totalToProcess; i++) {
     const item = papers[i];
     const imageRelPath = item.image || '';
     const imageFullPath = path.join(PROJECT_DIR, imageRelPath);
 
-    if (!fs.existsSync(imageFullPath)) {
-      console.log(`  ⏭️ [${i + 1}/${papers.length}] Image non trouvée : ${imageRelPath}`);
-      continue;
-    }
+    if (!fs.existsSync(imageFullPath)) continue;
 
     try {
-      process.stdout.write(`  ⏳ [${i + 1}/${Math.min(papers.length, limit)}] OCR sur ${path.basename(imageRelPath)}... `);
+      process.stdout.write(`  ⏳ [${i + 1}/${totalToProcess}] ${path.basename(imageRelPath)}... `);
       const ret = await worker.recognize(imageFullPath, {}, { blocks: true });
-      const ocrResult = analyzeOcrData(ret.data, 'Quotidien');
+      const ocrResult = analyzeOcrData(ret.data, 'Quotidien', { index: i, totalCount: papers.length });
 
       item.title = ocrResult.paper;
       item.headline = ocrResult.headline;
-      item.verb = ocrResult.verb || 'ANALYSE';
+      item.verb = ocrResult.verb || '';
       item.ocrQuality = ocrResult.ocrQuality;
       item.isCollage = ocrResult.isCollage;
       item.isSport = ocrResult.isSport;
 
       if (ocrResult.isCollage) {
-        console.log(`🧩 COLLAGE MULTI-JOURNAUX (ignoré pour le Décryptage)`);
+        console.log(`🧩 COLLAGE`);
       } else if (ocrResult.isSport) {
-        console.log(`⚽ ${ocrResult.paper} [SPORT • Q:${ocrResult.ocrQuality}%]`);
+        console.log(`⚽ ${ocrResult.paper} [SPORT]`);
       } else {
-        console.log(`✅ ${ocrResult.paper} [Q:${ocrResult.ocrQuality}%]`);
-        if (ocrResult.headline) {
-          console.log(`     🎯 Manchette : « ${ocrResult.headline} »${ocrResult.verb ? ' ⚡ [' + ocrResult.verb + ']' : ''}`);
-          if (ocrResult.ocrQuality >= 55) cleanCount++;
-        }
+        console.log(`✅ ${ocrResult.paper} [Q:${ocrResult.ocrQuality}%] — « ${(ocrResult.headline || '').substring(0, 72)} »`);
+        if (ocrResult.ocrQuality >= 55) cleanCount++;
       }
       processedCount++;
     } catch (err) {
-      console.log(`❌ Erreur : ${err.message}`);
+      console.log(`❌ ${err.message}`);
     }
   }
 
@@ -523,25 +483,20 @@ async function extractPressHeadlines(options = {}) {
 
   pressData.last_ocr_update = new Date().toISOString();
   fs.writeFileSync(PRESS_JSON_PATH, JSON.stringify(pressData, null, 2), 'utf8');
-  console.log(`\n💾 ${processedCount} une(s) traitée(s) (${cleanCount} manchettes haute qualité) dans press.json !`);
+  console.log(`\n💾 ${processedCount} une(s) traitée(s) (${cleanCount} propres) dans press.json !`);
 
   if (fs.existsSync(SECONDARY_PROJECT_DIR)) {
     try {
-      const targetJson = path.join(SECONDARY_PROJECT_DIR, 'press.json');
-      fs.writeFileSync(targetJson, JSON.stringify(pressData, null, 2), 'utf8');
-      console.log(`✅ Copie miroir press.json synchronisée vers PROJETBI-V2.`);
-    } catch (e) {
-      console.log(`⚠️ Note sync PROJETBI-V2 : ${e.message}`);
-    }
+      fs.writeFileSync(path.join(SECONDARY_PROJECT_DIR, 'press.json'), JSON.stringify(pressData, null, 2), 'utf8');
+    } catch (e) {}
   }
 
-  console.log(`🎉 Pipeline OCR v2 terminé avec succès.`);
   return pressData;
 }
 
 if (require.main === module) {
   const limitArg = parseInt(process.argv[2], 10);
-  extractPressHeadlines({ limit: isNaN(limitArg) ? 30 : limitArg });
+  extractPressHeadlines({ limit: isNaN(limitArg) ? 50 : limitArg });
 }
 
 module.exports = { extractPressHeadlines, analyzeOcrText, analyzeOcrData, scoreTextReadability };
