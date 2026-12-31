@@ -336,6 +336,15 @@ async function run() {
     if (downloadedPapers.length >= 15) {
       log(`[5/5] 💾 Mise à jour de press.json et synchronisation Git...`);
       updatePressJson(downloadedPapers);
+
+      try {
+        log(`🔍 [OCR] Extraction automatique des manchettes et verbes d'assaut...`);
+        const { extractPressHeadlines } = require('./extract_press_headlines');
+        await extractPressHeadlines({ limit: 25 });
+      } catch (ocrErr) {
+        log(`⚠️ [OCR] Note : ${ocrErr.message}`);
+      }
+
       syncGit(todayFr, downloadedPapers.length);
       log(`\n🎉 SUCCÈS : La revue de presse du ${todayFr} (${downloadedPapers.length} journaux) est en ligne !`);
     } else {

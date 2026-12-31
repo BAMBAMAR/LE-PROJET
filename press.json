@@ -3,21 +3,27 @@
   "press": [
     {
       "id": "1",
-      "title": "Les Échos",
+      "title": "Walf Quotidien",
       "date": "31/12/2026",
       "image": "revuedepresse/revue_2026-12-31_1.webp",
       "link": "#",
-      "headline": "Seigner ri lecadeau de find'année) a sont Dnit accable encore",
-      "verb": "ACCABLE"
+      "headline": "DANS SA DERNIÈRE LIENE DROITE",
+      "verb": "ANALYSE",
+      "ocrQuality": 92,
+      "isCollage": false,
+      "isSport": true
     },
     {
       "id": "2",
-      "title": "Quotidien",
+      "title": "EnQuête",
       "date": "31/12/2026",
       "image": "revuedepresse/revue_2026-12-31_2.webp",
       "link": "#",
-      "headline": "Les députés dénoncent les lenteurs judiciaires, une justice à deux vitesses et l'instrumentalisation de l'Ofnac. 4 f F =",
-      "verb": "ALERTE"
+      "headline": "ÉCONOMIES INDICATEURS 2025",
+      "verb": "ANALYSE",
+      "ocrQuality": 98,
+      "isCollage": false,
+      "isSport": false
     },
     {
       "id": "3",
@@ -25,26 +31,35 @@
       "date": "31/12/2026",
       "image": "revuedepresse/revue_2026-12-31_3.webp",
       "link": "#",
-      "headline": "SITUATION DE L'INSECURITE ALIMENTAIRE AU SENEGAL EN 2025 COMPTES NATIONAUX SEMI-DEFINITIFS 2025 ET DEFINITIFS 2024 TENTATI…",
-      "verb": "ALERTE"
+      "headline": "RÉUNION HIER DES PRINCIPAUX LEADERS AU SIÈGE DE LDR-YEESAL",
+      "verb": "ANALYSE",
+      "ocrQuality": 98,
+      "isCollage": false,
+      "isSport": false
     },
     {
       "id": "4",
-      "title": "Walf Quotidien",
+      "title": "Quotidien",
       "date": "31/12/2026",
       "image": "revuedepresse/revue_2026-12-31_4.webp",
       "link": "#",
       "headline": "DRAMES MIGRATOIRES, HOMOSEXUALITE, CRISE INSTITUTIONNELLE, …",
-      "verb": "ALERTE"
+      "verb": "CRISE",
+      "ocrQuality": 96,
+      "isCollage": false,
+      "isSport": false
     },
     {
       "id": "5",
-      "title": "Sud Quotidien",
+      "title": "Quotidien",
       "date": "31/12/2026",
       "image": "revuedepresse/revue_2026-12-31_5.webp",
       "link": "#",
-      "headline": "DAF AU CONGO, CISSÉ EN ANGC [AA RS NS BILAN DE L'ANNÉE 2026, LES RÉALISATIONS DE LA COMMUNE, LE BUDGET, LES GRANDS CHANTIE…",
-      "verb": "ALERTE"
+      "headline": "BILAN DE L'ANNÉE 2026, LES RÉALISATIONS DE LA COMMUNE, LE BUDGET, LES GRANDS CHANTIERS...",
+      "verb": "ANALYSE",
+      "ocrQuality": 98,
+      "isCollage": false,
+      "isSport": false
     },
     {
       "id": "6",
@@ -52,17 +67,23 @@
       "date": "31/12/2026",
       "image": "revuedepresse/revue_2026-12-31_6.webp",
       "link": "#",
-      "headline": "TZR 757, VOUME AE ACCORDE",
-      "verb": "ALERTE"
+      "headline": "Les tarifs de passage augmentent de 10 % dés le 1er janvier 2027",
+      "verb": "ANALYSE",
+      "ocrQuality": 98,
+      "isCollage": false,
+      "isSport": false
     },
     {
       "id": "7",
-      "title": "L'As",
+      "title": "Quotidien",
       "date": "31/12/2026",
       "image": "revuedepresse/revue_2026-12-31_7.webp",
       "link": "#",
-      "headline": "EE CREME NO CON NO VNEEN VAE ENS PS DÉMANTÈLEMENT D'UN RÉSEAU PRÉSUMÉ",
-      "verb": "ALERTE"
+      "headline": "ARGENT INTROUVABLE, CHERTÉ DE LA VIE",
+      "verb": "ANALYSE",
+      "ocrQuality": 97,
+      "isCollage": false,
+      "isSport": false
     },
     {
       "id": "8",
@@ -70,35 +91,47 @@
       "date": "31/12/2026",
       "image": "revuedepresse/revue_2026-12-31_8.webp",
       "link": "#",
-      "headline": "* Serigne Mountakha Mbacké : un repère au milieu des tensions 3 ==",
-      "verb": "ALERTE"
+      "headline": "Serigne Mountakha Mbacké: un repère au milieu des tensions",
+      "verb": "TENSIONS",
+      "ocrQuality": 98,
+      "isCollage": false,
+      "isSport": false
     },
     {
       "id": "9",
-      "title": "L'Info",
+      "title": "Quotidien",
       "date": "31/12/2026",
       "image": "revuedepresse/revue_2026-12-31_9.webp",
       "link": "#",
       "headline": "ADRESSE À LA NATION",
-      "verb": "ALERTE"
+      "verb": "ANALYSE",
+      "ocrQuality": 98,
+      "isCollage": false,
+      "isSport": false
     },
     {
       "id": "10",
-      "title": "Grand Panel",
+      "title": "Quotidien",
       "date": "31/12/2026",
       "image": "revuedepresse/revue_2026-12-31_10.webp",
       "link": "#",
-      "headline": "TAUX DE CHOMAGE AU SENEGAL RÉTROSPECTIVE 2026 SYSTÈME ÉDUCATIF",
-      "verb": "ALERTE"
+      "headline": "RÉTROSPECTIVE 2026 Les sénégalais, entre",
+      "verb": "ANALYSE",
+      "ocrQuality": 98,
+      "isCollage": false,
+      "isSport": false
     },
     {
       "id": "11",
-      "title": "EnQuête",
+      "title": "Quotidien",
       "date": "31/12/2026",
       "image": "revuedepresse/revue_2026-12-31_11.webp",
       "link": "#",
-      "headline": "les réponses concrètes qu'attendent les Sénégalais RP Br de Keur Massar",
-      "verb": "ALERTE"
+      "headline": "Si Ousmane Sonko a dairement cité le frère du président de la République, il aurait en revanche",
+      "verb": "ANALYSE",
+      "ocrQuality": 96,
+      "isCollage": false,
+      "isSport": false
     },
     {
       "id": "12",
@@ -106,8 +139,11 @@
       "date": "31/12/2026",
       "image": "revuedepresse/revue_2026-12-31_12.webp",
       "link": "#",
-      "headline": "CONVOCATION À L'OFNAC",
-      "verb": "ALERTE"
+      "headline": "Abdoulaye Ndoye répond à l'appel des populations et annonce sa",
+      "verb": "ANALYSE",
+      "ocrQuality": 98,
+      "isCollage": false,
+      "isSport": false
     },
     {
       "id": "13",
@@ -115,8 +151,11 @@
       "date": "31/12/2026",
       "image": "revuedepresse/revue_2026-12-31_13.webp",
       "link": "#",
-      "headline": "LE PRÉSIDENT BASSIROU DIOMAYE FAYE",
-      "verb": "ALERTE"
+      "headline": "LE PRÉSIDENT BASSIROU DIOMAYE FAYE GRACIE 1049 DÉTENUS",
+      "verb": "ANALYSE",
+      "ocrQuality": 97,
+      "isCollage": false,
+      "isSport": false
     },
     {
       "id": "14",
@@ -124,8 +163,11 @@
       "date": "31/12/2026",
       "image": "revuedepresse/revue_2026-12-31_14.webp",
       "link": "#",
-      "headline": "VEILLE DENOUVEE AN ‘ AFFAIRE DES 200 MILLIONS",
-      "verb": "ALERTE"
+      "headline": "Thiès déjà sous tension: Le 2 janvier de toutes les incertitudes",
+      "verb": "TENSION",
+      "ocrQuality": 97,
+      "isCollage": false,
+      "isSport": false
     },
     {
       "id": "15",
@@ -133,8 +175,11 @@
       "date": "31/12/2026",
       "image": "revuedepresse/revue_2026-12-31_15.webp",
       "link": "#",
-      "headline": "(GIEVELATION ZE. CADEAU DE FIN D'ANNÉE",
-      "verb": "ALERTE"
+      "headline": "CADEAU DE FIN D'ANNÉE DE DIOMAYE FAYE AUX",
+      "verb": "ANALYSE",
+      "ocrQuality": 98,
+      "isCollage": false,
+      "isSport": false
     },
     {
       "id": "16",
@@ -142,26 +187,35 @@
       "date": "31/12/2026",
       "image": "revuedepresse/revue_2026-12-31_16.webp",
       "link": "#",
-      "headline": "Æ Me Moussa Sarr rejette les",
-      "verb": "REJETTE"
+      "headline": "JUSTICE AU SÉNÉGAL Me Moussa Sarr rejette les",
+      "verb": "REJETTE",
+      "ocrQuality": 98,
+      "isCollage": false,
+      "isSport": false
     },
     {
       "id": "17",
-      "title": "Le Mandat",
+      "title": "Quotidien",
       "date": "31/12/2026",
       "image": "revuedepresse/revue_2026-12-31_17.webp",
       "link": "#",
-      "headline": "Ç — PC APRES DEUX ANS NEUF MOIS À LA TÊTE DU PAYS ; ; AIIRI A E JE AI MIE 9",
-      "verb": "ALERTE"
+      "headline": "DEUX ANS NEUF MOIS À LA DU PAYS",
+      "verb": "ANALYSE",
+      "ocrQuality": 94,
+      "isCollage": false,
+      "isSport": false
     },
     {
       "id": "18",
-      "title": "EnQuête",
+      "title": "Quotidien",
       "date": "31/12/2026",
       "image": "revuedepresse/revue_2026-12-31_18.webp",
       "link": "#",
-      "headline": "effectué une descente à la mairie pour saisir un registre corrompu. \\nrelqua di à Ada Fasetendosé par sonmanage.",
-      "verb": "ALERTE"
+      "headline": "Le manager de Ada Fass poursuit",
+      "verb": "ANALYSE",
+      "ocrQuality": 98,
+      "isCollage": false,
+      "isSport": false
     },
     {
       "id": "19",
@@ -169,26 +223,35 @@
       "date": "31/12/2026",
       "image": "revuedepresse/revue_2026-12-31_19.webp",
       "link": "#",
-      "headline": "‘ 3 pour outiller les enseignants",
-      "verb": "ALERTE"
+      "headline": "vives à Sambé École autour",
+      "verb": "ANALYSE",
+      "ocrQuality": 97,
+      "isCollage": false,
+      "isSport": false
     },
     {
       "id": "20",
-      "title": "Le Mandat",
+      "title": "Quotidien",
       "date": "31/12/2026",
       "image": "revuedepresse/revue_2026-12-31_20.webp",
       "link": "#",
       "headline": "LE PRÉSIDENT DU PARLEMENT QUI HUMILIE LE MINISTRE DES FINANCES",
-      "verb": "HUMILIE"
+      "verb": "HUMILIE",
+      "ocrQuality": 98,
+      "isCollage": false,
+      "isSport": false
     },
     {
       "id": "21",
-      "title": "EnQuête",
+      "title": "Quotidien",
       "date": "31/12/2026",
       "image": "revuedepresse/revue_2026-12-31_21.webp",
       "link": "#",
-      "headline": "CONVOQUE À L’OFNAC POUR AUJOURD'HUI, LE PRÉSIDENT DE L’ASSEMBLÉE",
-      "verb": "CONVOQUE"
+      "headline": "NATIONALE, OUSMANE SONKO, ENJAMBE LE TEMPS ET SE PRÉSENTE 24 HEURES AVANT SON FACE-A-FACE AVEC LES ENQUÉTEURS",
+      "verb": "ANALYSE",
+      "ocrQuality": 98,
+      "isCollage": false,
+      "isSport": false
     },
     {
       "id": "22",
@@ -196,17 +259,23 @@
       "date": "31/12/2026",
       "image": "revuedepresse/revue_2026-12-31_22.webp",
       "link": "#",
-      "headline": "PRESIDENT MAMADOU DIAGNA NDIAYE, UNE RECONNAISSANCE",
-      "verb": "ALERTE"
+      "headline": "UNE RECONNAISSANCE",
+      "verb": "ANALYSE",
+      "ocrQuality": 98,
+      "isCollage": false,
+      "isSport": false
     },
     {
       "id": "23",
-      "title": "Quotidien",
+      "title": "Le Quotidien",
       "date": "31/12/2026",
       "image": "revuedepresse/revue_2026-12-31_23.webp",
       "link": "#",
-      "headline": "Me Abibatou Samb, Abdel Kader Ndiaye, Véepiie niit pas te hameitr veut nn tot inter",
-      "verb": "ALERTE"
+      "headline": "Babacar Mbaye Ngaraf, Souleymane Boun",
+      "verb": "ANALYSE",
+      "ocrQuality": 96,
+      "isCollage": false,
+      "isSport": false
     },
     {
       "id": "24",
@@ -214,17 +283,23 @@
       "date": "31/12/2026",
       "image": "revuedepresse/revue_2026-12-31_24.webp",
       "link": "#",
-      "headline": "RENVOI DU PROCÈS DU DRMBACKÉ DIA 5 2789 SANCTION DE 3 MILLIARDS À LA SONATEL FIN DU 15F TRIMESTRE À L'ÉCOLE",
-      "verb": "ALERTE"
+      "headline": "SANCTION DE 3 MILLIARDS À LA SONATEL FIN DU TRIMESTRE À L'ÉCOLE RIPOSTE CONTRE L'ARTP",
+      "verb": "ANALYSE",
+      "ocrQuality": 98,
+      "isCollage": false,
+      "isSport": false
     },
     {
       "id": "25",
-      "title": "EnQuête",
+      "title": "Quotidien",
       "date": "31/12/2026",
       "image": "revuedepresse/revue_2026-12-31_25.webp",
       "link": "#",
       "headline": "DE L'ÉVICTION DE LA PRIMATURE À LA CONQUÈTE DU PERCHOIR",
-      "verb": "ALERTE"
+      "verb": "ANALYSE",
+      "ocrQuality": 94,
+      "isCollage": false,
+      "isSport": false
     },
     {
       "id": "26",
@@ -353,5 +428,5 @@
       "link": "#"
     }
   ],
-  "last_ocr_update": "2026-12-31T08:50:41.561Z"
+  "last_ocr_update": "2026-12-31T09:18:45.888Z"
 }

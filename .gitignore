@@ -15,3 +15,5 @@ scripts/capture_*.js
 scripts/apply_seo_fixes.js
 scripts/audit_renders/
 scripts/*.png
+*.traineddata
+scripts/test_*.js
